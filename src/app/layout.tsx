@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: "Arbetto — Restaurant Operating System",
   description:
     "One intelligent platform to manage your people, operations and business. Built for the way restaurants work.",
+  icons: {
+    icon: "/logo-arbetto.svg",
+    apple: "/logo-arbetto.svg",
+  },
 };
 
 export default function RootLayout({
