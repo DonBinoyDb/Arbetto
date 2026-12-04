@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle2, ArrowRight } from "lucide-react";
+import { X, CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
 import { ArbettoLogo } from "./ArbettoLogo";
 
 interface BookDemoModalProps {
@@ -22,6 +22,8 @@ export function BookDemoModal({
   organizationPlaceholder = "e.g. Malmö Bistro Group or Gamla Stan Krog",
 }: BookDemoModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [org, setOrg] = useState("");
@@ -29,13 +31,43 @@ export function BookDemoModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMessage("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/book-demo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          organization: org,
+          locations,
+          productName,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        setErrorMessage(data?.error || "Could not send request. Please try again.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMessage("Network error while sending request. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetAndClose = () => {
     setSubmitted(false);
+    setErrorMessage("");
+    setIsSubmitting(false);
     setName("");
     setEmail("");
     setOrg("");
@@ -131,12 +163,28 @@ export function BookDemoModal({
                 </div>
               </div>
 
+              {errorMessage && (
+                <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+                  {errorMessage}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="mt-2 w-full inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] px-6 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(109,40,217,0.3)] transition-all hover:brightness-105 cursor-pointer"
+                disabled={isSubmitting}
+                className="mt-2 w-full inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] px-6 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(109,40,217,0.3)] transition-all hover:brightness-105 disabled:opacity-60 cursor-pointer"
               >
-                Request Personalized Demo
-                <ArrowRight className="h-4 w-4" />
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Sending Request...
+                  </>
+                ) : (
+                  <>
+                    Request Personalized Demo
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
               </button>
             </form>
           </>
@@ -164,4 +212,3 @@ export function BookDemoModal({
     </div>
   );
 }
-

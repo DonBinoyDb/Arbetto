@@ -55,7 +55,7 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#F5F2FC] via-[#FAF8FF] to-[#F7F5FC] pt-16 pb-16 lg:pt-20 lg:pb-20">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#F5F2FC] via-[#FAF8FF] to-[#F7F5FC] pt-28 pb-16 lg:pt-32 lg:pb-20">
           <div className="pointer-events-none absolute -top-24 right-[-5%] h-[420px] w-[420px] rounded-full bg-purple-400/20 blur-[110px]" />
           <div className="relative mx-auto max-w-[1220px] px-5 sm:px-8">
             <div className="max-w-3xl space-y-5">

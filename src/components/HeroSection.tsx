@@ -1,108 +1,196 @@
-import React from "react";
-import { ArrowUpRight, Zap, BarChart2, Layers } from "lucide-react";
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Lock } from "lucide-react";
+import { BookDemoModal } from "./BookDemoModal";
 
 export function HeroSection() {
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#F5F2FC] via-[#FAF8FF] to-[#F7F5FC] pt-10 pb-20 lg:pt-14 lg:pb-24">
-      {/* Background ambient purple glow & flowing ribbon */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-24 right-[-6%] h-[520px] w-[520px] rounded-full bg-purple-400/20 blur-[110px]" />
-        <div className="absolute top-36 right-[14%] h-[360px] w-[360px] rounded-full bg-violet-500/18 blur-[95px]" />
-        <svg
-          className="absolute right-0 top-12 w-[780px] max-w-none opacity-65"
-          viewBox="0 0 800 500"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <linearGradient id="hero-wave" x1="0" y1="250" x2="800" y2="150" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#DDD6FE" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#8B5CF6" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.55" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M120 420C260 320 380 430 520 270C640 130 740 170 840 110"
-            stroke="url(#hero-wave)"
-            strokeWidth="64"
-            strokeLinecap="round"
-          />
-        </svg>
+    <section className="relative overflow-hidden pt-24 sm:pt-26 md:pt-28 pb-14 sm:pb-16 md:pb-24 bg-white">
+      {/* 1. PHOTOREALISTIC SKY BACKGROUND */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img
+          src="/images/sky-bg.jpg"
+          alt="Sky Background"
+          className="w-full h-full object-cover object-top opacity-40 md:opacity-45"
+        />
+        {/* Gradient overlay fading smoothly into solid white at the bottom */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.0) 30%, rgba(255,255,255,0.4) 65%, rgba(255,255,255,0.95) 85%, #ffffff 100%)",
+          }}
+        />
       </div>
 
-      <div className="relative mx-auto max-w-[1220px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Content */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center rounded-full border border-purple-200/90 bg-purple-100/70 px-3.5 py-1 text-[12px] font-semibold tracking-wide text-[#6D28D9]">
-              Restaurant Operating System
+      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
+        {/* 2. EDITORIAL KICKER */}
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="flex items-center justify-center gap-2.5 mb-6"
+        >
+          <span className="text-[11px] font-mono uppercase tracking-[0.22em] font-semibold text-[#7C3AED]">
+            Arbetto
+          </span>
+          <span className="text-slate-300 font-light text-xs">/</span>
+          <span className="text-[11px] font-medium tracking-wider uppercase text-slate-500">
+            Restaurant Workforce Platform
+          </span>
+        </motion.div>
+
+        {/* 3. DISPLAY HEADLINE */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
+          className="text-[26px] sm:text-5xl md:text-7xl lg:text-[3.9rem] font-extrabold tracking-[-0.04em] text-[#0A0D14] leading-[1.04] mb-6 max-w-4xl mx-auto"
+        >
+          AI-powered Cloud-based SaaS workforce management{" "}
+          <br className="hidden sm:inline" />
+          <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pr-1">
+            for restaurants.
+          </span>
+        </motion.h1>
+
+        {/* 4. SUBHEADING */}
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="text-base sm:text-lg lg:text-[1.15rem] text-[#475467] font-normal leading-[1.65] max-w-2xl mx-auto mb-10 text-balance"
+        >
+          Streamline department scheduling, live digital attendance, timesheet reconciliation, and Swedish payroll export—built specifically for restaurants.
+        </motion.p>
+
+        {/* 5. PRIMARY CTA BUTTON (TRIGGERS BOOK DEMO MODAL) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex items-center justify-center mb-16"
+        >
+          <button
+            type="button"
+            onClick={() => setIsDemoModalOpen(true)}
+            className="relative group px-9 py-4 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#5B21B6] text-white font-semibold text-[15px] tracking-tight transition-all duration-300 shadow-[0_14px_32px_-6px_rgba(124,58,237,0.55),0_4px_12px_rgba(124,58,237,0.3)] hover:shadow-[0_18px_40px_-4px_rgba(124,58,237,0.65)] hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2.5 overflow-hidden cursor-pointer"
+          >
+            <span className="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
+            <span className="relative z-10">Start your free trial</span>
+            <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </motion.div>
+
+        {/* 6. 3D ROTATED DUAL SCREEN SHOWCASE */}
+        <motion.div
+          initial={{ opacity: 0, y: 45, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.0, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="relative max-w-5xl mx-auto pt-2 sm:pt-4"
+          style={{ perspective: "1300px" }}
+        >
+          {/* Ambient violet shadow pool */}
+          <div className="absolute -bottom-8 sm:-bottom-10 left-1/2 -translate-x-1/2 w-[85%] h-[70px] sm:h-[90px] bg-[#6D28D9]/25 blur-[50px] sm:blur-[70px] rounded-full pointer-events-none" />
+
+          <div className="relative flex items-center justify-center">
+            {/* BACK SCREEN (Peeking secondary screen on md+) */}
+            <div
+              style={{
+                transform: "rotateX(14deg) rotateY(-14deg) rotateZ(-3deg) translateZ(-40px)",
+                transformStyle: "preserve-3d",
+              }}
+              className="hidden md:block absolute -left-12 lg:-left-20 top-4 lg:top-8 w-[72%] rounded-[28px] bg-[#0c0d10] p-3 pb-0 border border-slate-700/80 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/10 opacity-90 transition-transform duration-700 hover:scale-[1.01] hover:opacity-100 z-0"
+            >
+              <div className="h-6 bg-[#16181d] rounded-t-[18px] flex items-center justify-between px-3 border-b border-black/40">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
+                  <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+                  <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
+                </div>
+                <span className="text-[8px] font-mono text-slate-400">app.arbetto.se</span>
+              </div>
+              <div className="relative overflow-hidden rounded-b-[18px]">
+                <img
+                  src="/images/rest.jpeg"
+                  alt="Restaurant Live Platform"
+                  className="w-full h-[320px] lg:h-[400px] object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.06] pointer-events-none" />
+              </div>
             </div>
 
-            <h1 className="text-[42px] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#0F172A] sm:text-[54px]">
-              Everything in sync.
-              <br />
-              Every service.
-            </h1>
+            {/* MAIN FOREGROUND 3D SCREEN */}
+            <div className="relative z-10 w-full md:w-[88%] lg:w-[92%] rounded-2xl sm:rounded-[36px] bg-[#0c0d10] p-1.5 sm:p-3.5 pb-0 border border-slate-700/90 shadow-[0_20px_50px_-10px_rgba(15,23,42,0.45),0_15px_30px_-10px_rgba(109,40,217,0.30)] md:shadow-[0_45px_120px_-15px_rgba(15,23,42,0.45),0_25px_60px_-15px_rgba(109,40,217,0.30)] ring-1 ring-white/20 transition-transform duration-700 hover:scale-[1.01] [transform:rotateX(4deg)_rotateY(-2deg)_rotateZ(0.4deg)] md:[transform:rotateX(12deg)_rotateY(-5deg)_rotateZ(0.8deg)] [transform-style:preserve-3d]">
+              {/* Tablet Header Bar with Camera Dot */}
+              <div className="relative h-6 sm:h-8 bg-[#16181d] rounded-t-[14px] sm:rounded-t-[28px] flex items-center justify-between px-2.5 sm:px-4 border-b border-black/50">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f56] inline-block" />
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ffbd2e] inline-block" />
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27c93f] inline-block" />
+                </div>
 
-            <p className="max-w-[440px] text-[16px] leading-[1.6] text-[#4B5563]">
-              One intelligent platform to manage your people, operations and business. Built for the way restaurants work.
-            </p>
+                <div className="hidden xs:flex absolute left-1/2 -translate-x-1/2 top-1.5 sm:top-2 items-center justify-center">
+                  <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#050507] ring-1 ring-white/20" />
+                </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <a
-                href="#cta"
-                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] px-6 text-[14px] font-semibold text-white shadow-[0_10px_28px_rgba(109,40,217,0.32)] transition-all hover:brightness-105 hover:shadow-[0_12px_32px_rgba(109,40,217,0.4)]"
-              >
-                Book a Demo
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} />
-              </a>
-              <a
-                href="#operations"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-purple-200 bg-white px-6 text-[14px] font-semibold text-[#111827] shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/60"
-              >
-                Explore Arbetto
-              </a>
-            </div>
-
-            {/* 3 Mini Feature Items */}
-            <div className="grid grid-cols-3 gap-4 pt-5 border-t border-purple-100/80">
-              <div className="space-y-1.5">
-                <Zap className="h-5 w-5 text-[#7C3AED]" strokeWidth={1.8} />
-                <p className="text-[12.5px] font-semibold leading-snug text-[#1F2937]">
-                  Run Operations
-                  <br />
-                  Effortlessly
-                </p>
+                <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] sm:text-[10px] font-mono text-slate-300">
+                  <Lock className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-[#A78BFA]" />
+                  <span className="truncate max-w-[125px] sm:max-w-none">admin.arbetto.se</span>
+                </div>
               </div>
-              <div className="space-y-1.5">
-                <BarChart2 className="h-5 w-5 text-[#7C3AED]" strokeWidth={1.8} />
-                <p className="text-[12.5px] font-semibold leading-snug text-[#1F2937]">
-                  Increase
-                  <br />
-                  Profitability
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <Layers className="h-5 w-5 text-[#7C3AED]" strokeWidth={1.8} />
-                <p className="text-[12.5px] font-semibold leading-snug text-[#1F2937]">
-                  Scale Across
-                  <br />
-                  Locations
-                </p>
+
+              {/* Main Screen Image */}
+              <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[28px]">
+                <img
+                  src="/images/admin.jpeg"
+                  alt="Arbetto Workforce Administration Control Center"
+                  className="w-full h-auto max-h-[500px] object-cover object-top block transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.08] pointer-events-none" />
               </div>
             </div>
           </div>
+        </motion.div>
+      </div>
 
-          {/* Right Column: Hero Laptop Image */}
-          <div className="relative lg:col-span-7 flex justify-center lg:justify-end">
-            <img
-              src="/images/hero-lap.png"
-              alt="Arbetto Restaurant Operating System Dashboard"
-              className="w-full max-w-[780px] lg:scale-[1.12] lg:translate-x-6 h-auto object-contain drop-shadow-[0_28px_60px_rgba(109,40,217,0.22)]"
-            />
+      {/* 7. TRUST PILL STRIP */}
+      <div className="relative z-10 border-t border-[#DDD6FE]/60 bg-white/85 backdrop-blur-md mt-12 sm:mt-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4">
+          <div className="grid grid-cols-2 md:flex md:flex-wrap items-center justify-center gap-2 sm:gap-6 lg:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-0 rounded-xl bg-violet-50/50 md:bg-transparent border border-violet-100/70 md:border-0 text-center">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#8B5CF6] shrink-0" />
+              <span>
+                Market: <strong className="text-slate-800">Sweden (SEK)</strong>
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-0 rounded-xl bg-violet-50/50 md:bg-transparent border border-violet-100/70 md:border-0 text-center">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#7C3AED] shrink-0" />
+              <span>
+                TZ: <strong className="text-slate-800">Stockholm</strong>
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-0 rounded-xl bg-violet-50/50 md:bg-transparent border border-violet-100/70 md:border-0 text-center col-span-2 md:col-auto">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#6D28D9] shrink-0" />
+              <span>
+                Security: <strong className="text-slate-800">Isolated Multi-Tenant</strong>
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-0 rounded-xl bg-violet-50/50 md:bg-transparent border border-violet-100/70 md:border-0 text-center col-span-2 md:col-auto">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#5B21B6] shrink-0" />
+              <span>
+                Languages: <strong className="text-slate-800">English &amp; Swedish</strong>
+              </span>
+            </div>
           </div>
         </div>
       </div>
+
+      <BookDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
     </section>
   );
 }

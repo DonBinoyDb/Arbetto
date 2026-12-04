@@ -110,38 +110,6 @@ export function WorkforceShowcaseSection() {
 
   return (
     <>
-      {/* Trust & Market Strip */}
-      <div className="border-y border-purple-100/80 bg-white/85 backdrop-blur-md">
-        <div className="mx-auto max-w-[1220px] px-5 py-4 sm:px-8">
-          <div className="grid grid-cols-2 gap-2.5 text-[11.5px] font-medium text-slate-600 sm:text-xs md:flex md:flex-wrap md:items-center md:justify-center md:gap-8">
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-purple-100/70 bg-purple-50/40 p-2 md:border-0 md:bg-transparent md:p-0">
-              <span className="h-2 w-2 rounded-full bg-[#8B5CF6] shrink-0" />
-              <span>
-                Market: <strong className="text-slate-900">Sweden (SEK)</strong>
-              </span>
-            </div>
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-purple-100/70 bg-purple-50/40 p-2 md:border-0 md:bg-transparent md:p-0">
-              <span className="h-2 w-2 rounded-full bg-[#7C3AED] shrink-0" />
-              <span>
-                TZ: <strong className="text-slate-900">Europe/Stockholm</strong>
-              </span>
-            </div>
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-purple-100/70 bg-purple-50/40 p-2 md:border-0 md:bg-transparent md:p-0">
-              <span className="h-2 w-2 rounded-full bg-[#6D28D9] shrink-0" />
-              <span>
-                Security: <strong className="text-slate-900">Isolated Multi-Tenant</strong>
-              </span>
-            </div>
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-purple-100/70 bg-purple-50/40 p-2 md:border-0 md:bg-transparent md:p-0">
-              <span className="h-2 w-2 rounded-full bg-[#5B21B6] shrink-0" />
-              <span>
-                Languages: <strong className="text-slate-900">English &amp; Swedish</strong>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Purpose-Built for Hospitality Realities */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">

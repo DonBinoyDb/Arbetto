@@ -45,27 +45,31 @@ export function OperationsSection() {
   return (
     <section id="operations" className="relative py-20 lg:py-24 bg-[#F7F5FC]">
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-        {/* Header Row */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6 space-y-2.5">
+        {/* Top Row: Copy + Hero Laptop Showcase */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5 space-y-4">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
               A COMPLETE RESTAURANT OS
             </p>
-            <h2 className="text-[30px] leading-[1.16] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:text-[36px]">
-              All your restaurant operations,
-              <br />
-              in one place.
+            <h2 className="text-[30px] leading-[1.15] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:text-[38px]">
+              All your restaurant operations, in one place.
             </h2>
-          </div>
-          <div className="lg:col-span-6 lg:pl-12">
             <p className="text-[15px] leading-[1.65] text-[#4B5563]">
               From orders to inventory, staff to payments — Arbetto brings every part of your restaurant together, so you can run a smoother, more profitable business.
             </p>
           </div>
+
+          <div className="lg:col-span-7 flex justify-center lg:justify-end">
+            <img
+              src="/images/hero-lap.png"
+              alt="Arbetto Restaurant Operating System Dashboard"
+              className="w-full max-w-[640px] h-auto object-contain drop-shadow-[0_24px_50px_rgba(109,40,217,0.18)]"
+            />
+          </div>
         </div>
 
         {/* 6 Cards Grid */}
-        <div className="mt-11 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {operationCards.map((card) => {
             const Icon = card.icon;
             return (
@@ -88,4 +92,3 @@ export function OperationsSection() {
     </section>
   );
 }
-
