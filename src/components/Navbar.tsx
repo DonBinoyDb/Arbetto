@@ -98,16 +98,36 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Mobile Right: Lang + Menu */}
+          {/* Mobile Right: Segmented EN | SV Switcher + Menu */}
           <div className="flex md:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLang(lang === "en" ? "sv" : "en")}
-              className="inline-flex items-center gap-1 rounded-xl border border-purple-200 bg-[#FAF9FF] px-2.5 py-1.5 text-[12px] font-bold text-[#6D28D9]"
+            <div
+              className="inline-flex items-center rounded-xl border border-purple-200 bg-[#FAF9FF] p-0.5 text-[11.5px] font-bold"
+              role="group"
+              aria-label="Mobile language switcher"
             >
-              <Globe className="h-3.5 w-3.5" />
-              <span>{lang === "en" ? "SV" : "EN"}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`rounded-lg px-2 py-1 transition-all cursor-pointer ${
+                  lang === "en"
+                    ? "bg-[#6D28D9] text-white shadow-xs"
+                    : "text-[#6B7280] hover:text-[#111827]"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("sv")}
+                className={`rounded-lg px-2 py-1 transition-all cursor-pointer ${
+                  lang === "sv"
+                    ? "bg-[#6D28D9] text-white shadow-xs"
+                    : "text-[#6B7280] hover:text-[#111827]"
+                }`}
+              >
+                SV
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}

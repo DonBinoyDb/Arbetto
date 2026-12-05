@@ -109,7 +109,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="px-7 py-4 rounded-full border border-purple-200 bg-white/90 text-[#111827] font-semibold text-[14.5px] shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/70 hover:-translate-y-0.5 inline-flex items-center gap-2"
           >
-            <span>{sv ? "Anslut din restaurang" : "Onboard your restaurant"}</span>
+            <span>{sv ? "Starta din gratisperiod" : "Start your free trial"}</span>
             <ArrowRight className="w-4 h-4 text-[#6D28D9]" />
           </a>
         </motion.div>

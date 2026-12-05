@@ -108,7 +108,102 @@ export function WorkforceShowcaseSection() {
 
   return (
     <>
-      {/* 1. MOVED UP: All the Tools You Need for Powerful Workforce Management */}
+      {/* 1. Purpose-Built for Hospitality Realities & Mobile Portal (Points 38–53) */}
+      <section className="py-18 lg:py-22 bg-white border-t border-purple-100/70">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end mb-12">
+            <div className="lg:col-span-6 space-y-2.5">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
+                {sv ? "PERSONALHANTERING FÖR RESTAURANGBRANSCHEN" : "HOSPITALITY WORKFORCE"}
+              </p>
+              <h2 className="text-[30px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-[1.12]">
+                {sv
+                  ? "Utvecklat för branschens vardag."
+                  : "Purpose-Built for Hospitality Realities."}
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:pl-8">
+              <p className="text-[14.5px] text-slate-600 leading-relaxed">
+                {sv
+                  ? "Restauranger har ofta hög personalomsättning, komplexa arbetsscheman med nattpass och delade arbetspass, varierande lönenivåer och höga krav på regelefterlevnad. Arbetto samlar allt i en plattform:"
+                  : "Restaurants face high staff turnover, complex shift patterns (overnight and split shifts), varying wage rates, and strict compliance requirements. Arbetto solves these with unified live workspaces:"}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs">
+              <img
+                src="/images/rest.jpeg"
+                alt="Live Restaurant Operations"
+                className="w-full h-[170px] object-cover object-top border-b border-[#EDE9FE]"
+              />
+              <div className="p-5">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1">
+                  {sv ? "Liveöversikt för drift" : "Live Restaurant Operations"}
+                </p>
+                <h3 className="font-bold text-slate-900 text-[15px]">
+                  {sv ? "En samlad plattform för restaurangpersonal" : "Shared Operational Workspace"}
+                </h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  {sv
+                    ? "En gemensam arbetsyta som knyter samman servering, bar och kök."
+                    : "Multi-department operational workspace connecting Front-of-House, Bar, and Kitchen."}
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border-2 border-[#7C3AED] bg-white overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.18)]">
+              <div className="relative">
+                <img
+                  src="/images/sheduling.jpeg"
+                  alt="Department Scheduling Grid"
+                  className="w-full h-[170px] object-cover object-top border-b border-[#EDE9FE]"
+                />
+                <span className="absolute top-2.5 right-2.5 bg-[#7C3AED] text-white text-[9px] font-bold px-2.5 py-1 rounded-full">
+                  {sv ? "Kärnfunktion" : "Core Feature"}
+                </span>
+              </div>
+              <div className="p-5">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1">
+                  {sv ? "Veckoschemaläggning" : "Weekly Scheduling"}
+                </p>
+                <h3 className="font-bold text-slate-900 text-[15px]">
+                  {sv ? "Schemaläggning per avdelning" : "Department Scheduling Grid"}
+                </h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  {sv
+                    ? "Planera veckans arbetspass för kök, bar, servering och städ, med fullt stöd för nattpass."
+                    : "Weekly rosters across Kitchen, Bar, Service, and Cleaning — with full overnight shift support."}
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs">
+              <img
+                src="/images/emp.jpeg"
+                alt="Employee Mobile Self-Service Portal"
+                className="w-full h-[170px] object-cover object-top border-b border-[#EDE9FE]"
+              />
+              <div className="p-5">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1">
+                  {sv ? "Personalportal" : "Employee Portal"}
+                </p>
+                <h3 className="font-bold text-slate-900 text-[15px]">
+                  {sv ? "Självservice direkt i mobilen" : "Mobile Self-Service Portal"}
+                </h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  {sv
+                    ? "Personalen kan se sina scheman, stämpla in och ut, registrera raster, ansöka om ledighet och ange tillgänglighet från valfri enhet."
+                    : "View schedules, clock in/out, log breaks, request leave, and set availability — from any device."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. MOVED UP: All the Tools You Need for Powerful Workforce Management */}
       <section id="tools" className="py-20 lg:py-24 bg-[#F7F5FC] border-t border-purple-100/70">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">

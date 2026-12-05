@@ -53,7 +53,7 @@ export function PersonalkollenStyleSection() {
           bullets: [
             "Godkänd digital personalliggare med tidsstämplade loggar",
             "Identifierar sena ankomster, övertid och missade stämplingar",
-            "Frånvarohantering för sjukdom, VAB och semester med ett klick",
+            "Enkel frånvarohantering för sjukfrånvaro, VAB, semester och föräldraledighet med ett klick",
           ],
           image: "/images/emp.jpeg",
           imageAlt: "Arbetto Digital Stämpelklocka",
@@ -70,7 +70,8 @@ export function PersonalkollenStyleSection() {
           bullets: [
             "Inbyggt stöd för Visita/HRF och Visita/Unionen",
             "Automatisk beräkning av OB, storhelgstillägg och semester",
-            "Direkt export till Fortnox, Visma, CSV & Excel",
+            "Granska och godkänn månadens löneunderlag med några få klick utan manuella kalkylblad",
+            "Digitala lönespecifikationer levereras direkt till personalen med integration till Fortnox & Visma",
           ],
           image: "/images/admin.jpeg",
           imageAlt: "Arbetto Löneunderlag",
@@ -88,6 +89,7 @@ export function PersonalkollenStyleSection() {
             "Automatisk dricksfördelning per timme, avdelning eller regel",
             "Signera och lagra digitala anställningsavtal direkt i plattformen",
             "Samlad personaldata med skatte-, bankuppgifter och certifikat",
+            "Fullt språkstöd på svenska och engelska, både på webben och i mobilappen",
           ],
           image: "/images/rest.jpeg",
           imageAlt: "Arbetto Personal & Dricks",
@@ -106,7 +108,7 @@ export function PersonalkollenStyleSection() {
           bullets: [
             "Department grids for Kitchen, Bar, Service & Cleaning",
             "Automatic alerts for daily & weekly rest rules (dygns- & veckovila)",
-            "Staff view shifts, submit availability & swap shifts in the app",
+            "Staff view shifts, submit availability, swap or claim open shifts in the mobile app",
           ],
           image: "/images/sheduling.jpeg",
           imageAlt: "Arbetto Weekly Scheduling",
@@ -140,7 +142,8 @@ export function PersonalkollenStyleSection() {
           bullets: [
             "Built-in support for Visita / HRF and Visita / Unionen",
             "Automatic OB supplements, storhelgstillägg & overtime",
-            "Direct Fortnox & Visma integration plus CSV/Excel export",
+            "Review and approve monthly payroll in clicks with zero spreadsheets",
+            "Digital payslips delivered directly to employees + Fortnox & Visma integration",
           ],
           image: "/images/admin.jpeg",
           imageAlt: "Arbetto Payroll Export",
@@ -158,6 +161,7 @@ export function PersonalkollenStyleSection() {
             "Automated tip distribution by worked hours, department, or rule",
             "Sign and store digital employment contracts (anställningsbevis)",
             "Centralized staff profiles with tax, bank & certificate records",
+            "Full Swedish (sv) & English (en) support across both web and mobile app",
           ],
           image: "/images/rest.jpeg",
           imageAlt: "Arbetto Personnel Management",
@@ -417,7 +421,7 @@ export function PersonalkollenStyleSection() {
             </h4>
             <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
               {sv
-                ? "Tillgänglig support på svenska och engelska."
+                ? "Tillgänglig support på svenska och engelska, med god förståelse för restaurangbranschen."
                 : "Accessible, hospitality-trained support in Swedish and English."}
             </p>
           </div>
