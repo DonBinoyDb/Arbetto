@@ -186,7 +186,7 @@ export function Navbar() {
           rel="noopener noreferrer"
           className="flex-1 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-[#FAF9FF] px-3 text-[13px] font-semibold text-[#6D28D9] transition-transform active:scale-95"
         >
-          <span className="truncate">{lang === "sv" ? "Anslut restaurang" : "Onboard Restaurant"}</span>
+          <span className="truncate">{lang === "sv" ? "Starta gratisperiod" : "Start Free Trial"}</span>
           <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
         </a>
       </div>
