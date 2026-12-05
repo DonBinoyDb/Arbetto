@@ -1,6 +1,12 @@
+"use client";
+
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function MultiLocationSection() {
+  const { lang } = useLanguage();
+  const sv = lang === "sv";
+
   return (
     <section id="multi-location" className="relative py-20 lg:py-24 bg-[#F7F5FC]">
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
@@ -21,15 +27,17 @@ export function MultiLocationSection() {
           {/* Right: Copy */}
           <div className="lg:col-span-6 lg:pl-10 space-y-4">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-              MULTI-LOCATION
+              {sv ? "FLERA RESTAURANGER" : "MULTI-LOCATION"}
             </p>
             <h2 className="text-[30px] leading-[1.16] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:text-[36px]">
-              Manage multiple restaurants
-              <br />
-              from a single dashboard.
+              {sv
+                ? "Hantera alla dina restauranger från en och samma vy."
+                : "Manage multiple restaurants from a single dashboard."}
             </h2>
             <p className="max-w-[460px] text-[15px] leading-[1.65] text-[#4B5563]">
-              Get a unified view of sales, operations and team performance across all your locations — anytime, anywhere.
+              {sv
+                ? "Få en samlad överblick över försäljning, drift och personalens prestationer på samtliga restauranger. När som helst och var du än befinner dig."
+                : "Get a unified view of sales, operations and team performance across all your locations — anytime, anywhere."}
             </p>
           </div>
         </div>

@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   UtensilsCrossed,
@@ -7,41 +9,78 @@ import {
   BarChart3,
   CalendarDays,
 } from "lucide-react";
-
-const operationCards = [
-  {
-    title: "Orders & Tables",
-    description: "Dine-in, take-away and table management.",
-    icon: UtensilsCrossed,
-  },
-  {
-    title: "Inventory",
-    description: "Track stock, reduce waste and stay ready.",
-    icon: Package,
-  },
-  {
-    title: "Staff & Attendance",
-    description: "Shifts, attendance and payroll.",
-    icon: Users,
-  },
-  {
-    title: "Payments",
-    description: "Integrated, fast and secure payments.",
-    icon: CreditCard,
-  },
-  {
-    title: "Reports",
-    description: "Real-time insights to grow your business.",
-    icon: BarChart3,
-  },
-  {
-    title: "Scheduling",
-    description: "Plan shifts and stay fully covered.",
-    icon: CalendarDays,
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export function OperationsSection() {
+  const { lang } = useLanguage();
+  const sv = lang === "sv";
+
+  const operationCards = sv
+    ? [
+        {
+          title: "Beställningar & Bordsservering",
+          description: "På plats eller take-away.",
+          icon: UtensilsCrossed,
+        },
+        {
+          title: "Lager",
+          description: "Håll koll på varor och aktivt minska svinn.",
+          icon: Package,
+        },
+        {
+          title: "Personal",
+          description: "Arbetspass och närvaro.",
+          icon: Users,
+        },
+        {
+          title: "Betalningar",
+          description: "Snabba och säkra betalningar.",
+          icon: CreditCard,
+        },
+        {
+          title: "Rapporter",
+          description: "Realtidsdata som hjälper din verksamhet växa.",
+          icon: BarChart3,
+        },
+        {
+          title: "Schemaläggning",
+          description: "Planera arbetspass och optimera din tid.",
+          icon: CalendarDays,
+        },
+      ]
+    : [
+        {
+          title: "Orders & Tables",
+          description: "Dine-in, take-away and table management.",
+          icon: UtensilsCrossed,
+        },
+        {
+          title: "Inventory",
+          description: "Track stock, reduce waste and stay ready.",
+          icon: Package,
+        },
+        {
+          title: "Staff & Attendance",
+          description: "Shifts, attendance and payroll.",
+          icon: Users,
+        },
+        {
+          title: "Payments",
+          description: "Integrated, fast and secure payments.",
+          icon: CreditCard,
+        },
+        {
+          title: "Reports",
+          description: "Real-time insights to grow your business.",
+          icon: BarChart3,
+        },
+        {
+          title: "Scheduling",
+          description: "Plan shifts and stay fully covered.",
+          icon: CalendarDays,
+        },
+      ];
+
   return (
     <section id="operations" className="relative py-20 lg:py-24 bg-[#F7F5FC]">
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
@@ -49,13 +88,17 @@ export function OperationsSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-              A COMPLETE RESTAURANT OS
+              {sv ? "ETT KOMPLETT OPERATIVSYSTEM FÖR RESTAURANGER" : "A COMPLETE RESTAURANT OS"}
             </p>
             <h2 className="text-[30px] leading-[1.15] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:text-[38px]">
-              All your restaurant operations, in one place.
+              {sv
+                ? "Allt din restaurang behöver. På ett och samma ställe."
+                : "All your restaurant operations, in one place."}
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4B5563]">
-              From orders to inventory, staff to payments — Arbetto brings every part of your restaurant together, so you can run a smoother, more profitable business.
+              {sv
+                ? "Från schema till lön — Arbetto samlar hela restaurangverksamheten i en och samma AI-drivna plattform, så att du kan arbeta smartare, effektivisera driften och öka lönsamheten."
+                : "From orders to inventory, staff to payments — Arbetto brings every part of your restaurant together in one AI-powered platform, so you can run a smoother, more profitable business."}
             </p>
           </div>
 

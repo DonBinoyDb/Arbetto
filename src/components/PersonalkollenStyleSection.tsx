@@ -1,150 +1,237 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   CalendarDays,
   Clock,
   Wallet,
   Coins,
   FileCheck2,
-  TrendingUp,
   Plug,
   ShieldCheck,
   CheckCircle2,
   HeadphonesIcon,
   AlertTriangle,
-  Sparkles,
+  ArrowRight,
 } from "lucide-react";
-
-const platformModules = [
-  {
-    id: "scheduling",
-    label: "Scheduling",
-    icon: CalendarDays,
-    eyebrow: "SMART ROSTERING",
-    title: "Plan shifts with real-time labor cost control.",
-    description:
-      "Built with restaurateurs to handle last-minute booking surges, sick calls, and shift swaps. See live labor cost % against your sales budget as you schedule, with automatic warnings for daily and weekly rest rules.",
-    bullets: [
-      "Live labor cost & budget % calculated directly in the schedule",
-      "Automatic alerts for daily & weekly rest-rule compliance (dygns- & veckovila)",
-      "Department grids for Kitchen, Bar, Service & Cleaning — including overnight shifts",
-      "Staff view shifts, submit availability, and swap or claim open shifts in the mobile app",
-    ],
-    previewTitle: "Weekly Labor Cost vs. Budget",
-    previewStats: [
-      { label: "Planned Labor Cost", value: "24.8%", note: "Target: ≤ 26%" },
-      { label: "Scheduled Hours", value: "312 h", note: "4 departments" },
-      { label: "Rest-Rule Warnings", value: "0", note: "100% compliant" },
-    ],
-  },
-  {
-    id: "timeclock",
-    label: "Time Clock & Ledger",
-    icon: Clock,
-    eyebrow: "DIGITAL STÄMPELKLOCKA",
-    title: "Skatteverket-ready digital staff ledger & attendance.",
-    description:
-      "Staff clock in and out effortlessly from mobile, tablet, or terminal. Arbetto compares actual punches against the planned schedule and flags late arrivals, missed clock-outs, or overtime for quick manager approval.",
-    bullets: [
-      "Approved digital staff ledger (Personalliggare) ready for Skatteverket inspections",
-      "Strict preservation of raw clock-in, break, and clock-out timestamps",
-      "Automatic deviation flagging: late arrivals, unscheduled overtime & forgotten punches",
-      "One-tap absence handling for sick leave, VAB, vacation, and parental leave",
-    ],
-    previewTitle: "Live Attendance & Ledger Status",
-    previewStats: [
-      { label: "Clocked In Now", value: "18 / 18", note: "All shifts covered" },
-      { label: "Ledger Status", value: "Active", note: "Skatteverket ready" },
-      { label: "Pending Deviations", value: "2", note: "Ready to review" },
-    ],
-  },
-  {
-    id: "payroll",
-    label: "Payroll & Agreements",
-    icon: Wallet,
-    eyebrow: "SWEDISH PAYROLL & KOLLEKTIVAVTAL",
-    title: "From approved timesheets to finished payroll in clicks.",
-    description:
-      "Because scheduling and time tracking live in the same platform as payroll, you never re-enter hours. Arbetto automatically calculates OB supplements, holiday pay, and overtime under Swedish collective agreements.",
-    bullets: [
-      "Built-in support for Visita / HRF and Visita / Unionen collective agreements",
-      "Automatic calculation of OB supplements, storhelgstillägg, and overtime",
-      "Review and approve monthly payroll in a few clicks with zero spreadsheet exports",
-      "Digital payslips delivered directly to employees + Fortnox & Visma integration",
-    ],
-    previewTitle: "Monthly Payroll Readiness",
-    previewStats: [
-      { label: "Agreement Engine", value: "Visita / HRF", note: "OB auto-applied" },
-      { label: "Export Format", value: "Fortnox / Visma", note: "CSV & Excel" },
-      { label: "Reconciled Shifts", value: "100%", note: "Zero manual edits" },
-    ],
-  },
-  {
-    id: "tips",
-    label: "Tips & Personnel",
-    icon: Coins,
-    eyebrow: "DRICKS & DIGITAL CONTRACTS",
-    title: "Fair tip distribution and digital employee records.",
-    description:
-      "Automate tip pooling and distribution based on hours worked, role, or shift. Keep all employee cards, digital employment contracts (anställningsbevis), and certifications organized in one secure place.",
-    bullets: [
-      "Automated tip distribution by worked hours, department, or custom rules",
-      "Digital employment contracts (anställningsbevis) signed and stored securely",
-      "Centralized staff profiles with tax details, bank info & certificates",
-      "Full Swedish (sv) & English (en) support across web and mobile",
-    ],
-    previewTitle: "Tips & Staff Records",
-    previewStats: [
-      { label: "Tip Distribution", value: "Automated", note: "By hours & role" },
-      { label: "Digital Contracts", value: "Signed", note: "Anställningsbevis" },
-      { label: "Data Isolation", value: "Strict", note: "Multi-tenant" },
-    ],
-  },
-];
-
-const integrations = [
-  {
-    category: "POS SYSTEMS (KASSASYSTEM)",
-    title: "Live Sales Sync",
-    description:
-      "Connect your POS to compare real-time revenue per worked hour and forecast staffing needs from actual sales trends.",
-    badges: ["Real-time Sales", "Revenue / Hour", "Demand Sync"],
-  },
-  {
-    category: "BOOKING SYSTEMS (BORDSBOKNING)",
-    title: "Smart Cover Forecasting",
-    description:
-      "Sync table reservations and guest covers so kitchen and floor managers schedule the exact right team for every service.",
-    badges: ["Cover Forecasts", "Peak Alerts", "Floor Planning"],
-  },
-  {
-    category: "ACCOUNTING & PAYROLL",
-    title: "Fortnox & Visma Ready",
-    description:
-      "Send reconciled hours, OB supplements, and salary files directly to Fortnox, Visma, or your bookkeeping workflow.",
-    badges: ["Fortnox", "Visma", "CSV & Excel"],
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export function PersonalkollenStyleSection() {
   const [activeTab, setActiveTab] = useState("scheduling");
+  const { lang } = useLanguage();
+  const sv = lang === "sv";
+
+  const platformModules = sv
+    ? [
+        {
+          id: "scheduling",
+          label: "Schemaläggning",
+          icon: CalendarDays,
+          eyebrow: "AI-STÖDD SCHEMALÄGGNING",
+          title: "Planera pass med full kostnadskontroll.",
+          description:
+            "Hantera bokningstoppar, sjukfrånvaro och skiftbyten med automatiska varningar för dygns- och veckovila.",
+          keywords: ["Personalkostnad i realtid", "Vilokontroll", "Nattpass", "Personalapp"],
+          bullets: [
+            "Avdelningsvyer för Kök, Bar, Servering & Städ",
+            "Automatisk varning vid brott mot dygns- och veckovila",
+            "Personalen byter eller tar lediga pass direkt i appen",
+          ],
+          image: "/images/sheduling.jpeg",
+          imageAlt: "Arbetto Schemaläggning",
+        },
+        {
+          id: "timeclock",
+          label: "Stämpelklocka",
+          icon: Clock,
+          eyebrow: "DIGITAL STÄMPELKLOCKA",
+          title: "Personalliggare redo för Skatteverket.",
+          description:
+            "Stämpla in och ut via mobil, surfplatta eller terminal. Avvikelser fångas upp automatiskt för snabb attest.",
+          keywords: ["Skatteverket-redo", "Bevarade stämplar", "Avvikelsekoll", "VAB & Sjuk"],
+          bullets: [
+            "Godkänd digital personalliggare med tidsstämplade loggar",
+            "Identifierar sena ankomster, övertid och missade stämplingar",
+            "Frånvarohantering för sjukdom, VAB och semester med ett klick",
+          ],
+          image: "/images/emp.jpeg",
+          imageAlt: "Arbetto Digital Stämpelklocka",
+        },
+        {
+          id: "payroll",
+          label: "Lön & Avtal",
+          icon: Wallet,
+          eyebrow: "LÖNEHANTERING & KOLLEKTIVAVTAL",
+          title: "Från godkänd tid till färdig lön på några klick.",
+          description:
+            "Inga manuella kalkylblad. Arbetto beräknar automatiskt OB, storhelgstillägg och övertid enligt svenska kollektivavtal.",
+          keywords: ["Visita / HRF", "OB & Övertid", "Fortnox & Visma", "Digitala lönebesked"],
+          bullets: [
+            "Inbyggt stöd för Visita/HRF och Visita/Unionen",
+            "Automatisk beräkning av OB, storhelgstillägg och semester",
+            "Direkt export till Fortnox, Visma, CSV & Excel",
+          ],
+          image: "/images/admin.jpeg",
+          imageAlt: "Arbetto Löneunderlag",
+        },
+        {
+          id: "tips",
+          label: "Personal & Dricks",
+          icon: Coins,
+          eyebrow: "ANSTÄLLNINGSAVTAL & DRICKS",
+          title: "Rättvis dricksfördelning och digitala avtal.",
+          description:
+            "Automatisera dricksen efter arbetade timmar eller roll, och samla digitala anställningsavtal på ett säkert ställe.",
+          keywords: ["Dricksfördelning", "Digitala avtal", "Certifikat", "Svenska & Engelska"],
+          bullets: [
+            "Automatisk dricksfördelning per timme, avdelning eller regel",
+            "Signera och lagra digitala anställningsavtal direkt i plattformen",
+            "Samlad personaldata med skatte-, bankuppgifter och certifikat",
+          ],
+          image: "/images/rest.jpeg",
+          imageAlt: "Arbetto Personal & Dricks",
+        },
+      ]
+    : [
+        {
+          id: "scheduling",
+          label: "Scheduling",
+          icon: CalendarDays,
+          eyebrow: "AI-POWERED SMART ROSTERING",
+          title: "Plan shifts with real-time labor cost control.",
+          description:
+            "Handle booking surges, sick calls, and shift swaps effortlessly with automatic rest-rule warnings.",
+          keywords: ["Live Labor %", "Rest-Rule Alerts", "Overnight Shifts", "Mobile Swaps"],
+          bullets: [
+            "Department grids for Kitchen, Bar, Service & Cleaning",
+            "Automatic alerts for daily & weekly rest rules (dygns- & veckovila)",
+            "Staff view shifts, submit availability & swap shifts in the app",
+          ],
+          image: "/images/sheduling.jpeg",
+          imageAlt: "Arbetto Weekly Scheduling",
+        },
+        {
+          id: "timeclock",
+          label: "Time Clock & Ledger",
+          icon: Clock,
+          eyebrow: "DIGITAL STÄMPELKLOCKA",
+          title: "Skatteverket-ready digital staff ledger.",
+          description:
+            "Clock in via mobile, tablet, or terminal. Deviations are flagged automatically against planned shifts.",
+          keywords: ["Skatteverket Ready", "Raw Logs", "Deviation Flags", "1-Tap Leave"],
+          bullets: [
+            "Approved digital personalliggare ready for inspections",
+            "Flags late arrivals, unscheduled overtime & missed clock-outs",
+            "One-tap sick leave, VAB, vacation & parental leave handling",
+          ],
+          image: "/images/emp.jpeg",
+          imageAlt: "Arbetto Employee Attendance",
+        },
+        {
+          id: "payroll",
+          label: "Payroll & Agreements",
+          icon: Wallet,
+          eyebrow: "SWEDISH PAYROLL & KOLLEKTIVAVTAL",
+          title: "From approved timesheets to payroll in clicks.",
+          description:
+            "Zero re-entry or spreadsheets. Arbetto auto-calculates OB supplements, holiday pay, and overtime.",
+          keywords: ["Visita / HRF", "Auto OB & Overtime", "Fortnox & Visma", "Digital Payslips"],
+          bullets: [
+            "Built-in support for Visita / HRF and Visita / Unionen",
+            "Automatic OB supplements, storhelgstillägg & overtime",
+            "Direct Fortnox & Visma integration plus CSV/Excel export",
+          ],
+          image: "/images/admin.jpeg",
+          imageAlt: "Arbetto Payroll Export",
+        },
+        {
+          id: "tips",
+          label: "Tips & Personnel",
+          icon: Coins,
+          eyebrow: "DRICKS & DIGITAL CONTRACTS",
+          title: "Fair tip distribution and digital staff records.",
+          description:
+            "Automate tip pooling by hours or role, and store digital employment contracts securely in one place.",
+          keywords: ["Tip Pooling", "Digital Contracts", "Certificates", "EN & SV"],
+          bullets: [
+            "Automated tip distribution by worked hours, department, or rule",
+            "Sign and store digital employment contracts (anställningsbevis)",
+            "Centralized staff profiles with tax, bank & certificate records",
+          ],
+          image: "/images/rest.jpeg",
+          imageAlt: "Arbetto Personnel Management",
+        },
+      ];
+
+  const integrations = sv
+    ? [
+        {
+          category: "KASSASYSTEM (POS)",
+          title: "Försäljning i realtid",
+          description:
+            "Anslut kassan och följ omsättning per arbetstimme med AI-stödda bemanningsprognoser.",
+          badges: ["Försäljning i realtid", "Omsättning / timme", "AI-prognos"],
+        },
+        {
+          category: "BORDSBOKNING",
+          title: "Smart prognos för gästantal",
+          description:
+            "Synka bordsbokningar så kök och servering alltid planerar rätt bemanning.",
+          badges: ["Gästantalsprognos", "Belastningsvarning", "Bordsplanering"],
+        },
+        {
+          category: "EKONOMI & LÖN",
+          title: "Fortnox & Visma",
+          description:
+            "Överför avstämda timmar, OB-tillägg och löneunderlag direkt till ditt ekonomisystem.",
+          badges: ["Fortnox", "Visma", "CSV & Excel"],
+        },
+      ]
+    : [
+        {
+          category: "POS SYSTEMS (KASSASYSTEM)",
+          title: "Live Sales Sync",
+          description:
+            "Connect your POS to track revenue per worked hour with AI-powered staffing forecasts.",
+          badges: ["Real-time Sales", "Revenue / Hour", "AI Demand Sync"],
+        },
+        {
+          category: "BOOKING SYSTEMS (BORDSBOKNING)",
+          title: "Smart Cover Forecasting",
+          description:
+            "Sync table reservations so kitchen and floor managers schedule the exact right team.",
+          badges: ["Cover Forecasts", "Peak Alerts", "Floor Planning"],
+        },
+        {
+          category: "ACCOUNTING & PAYROLL",
+          title: "Fortnox & Visma Ready",
+          description:
+            "Send reconciled hours, OB supplements, and salary files directly to Fortnox or Visma.",
+          badges: ["Fortnox", "Visma", "CSV & Excel"],
+        },
+      ];
+
   const current = platformModules.find((m) => m.id === activeTab) ?? platformModules[0];
 
   return (
-    <section className="py-20 lg:py-24 bg-[#FAF9FF] border-t border-purple-100/80">
+    <section className="py-20 lg:py-24 bg-white border-t border-purple-100/80">
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8 space-y-20">
         {/* Part 1: Schedule, Time & Payroll in One Platform */}
         <div>
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-              END-TO-END HOSPITALITY WORKFLOW
+              {sv ? "ARBETSFLÖDE A–Ö" : "END-TO-END HOSPITALITY WORKFLOW"}
             </p>
             <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-[1.12]">
-              Schedule, time &amp; payroll in the same platform.
+              {sv
+                ? "Schemaläggning, tid och lön i en plattform."
+                : "Schedule, time & payroll in the same platform."}
             </h2>
             <p className="text-[15px] text-[#4B5563] leading-relaxed">
-              Every step flows seamlessly from planning the roster to digital clock-ins, deviation checks, and Swedish payroll — with zero duplicate data entry.
+              {sv
+                ? "Hela flödet hänger ihop – utan dubbelarbete eller dubbelregistrering."
+                : "Every step flows seamlessly from roster to payroll — with zero duplicate entry."}
             </p>
           </div>
 
@@ -161,7 +248,7 @@ export function PersonalkollenStyleSection() {
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-all cursor-pointer ${
                     isActive
                       ? "bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] text-white shadow-[0_8px_22px_rgba(109,40,217,0.28)]"
-                      : "border border-purple-200/80 bg-white text-[#374151] hover:border-purple-300 hover:text-[#6D28D9]"
+                      : "border border-purple-200/80 bg-[#FAF9FF] text-[#374151] hover:border-purple-300 hover:text-[#6D28D9]"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -171,10 +258,10 @@ export function PersonalkollenStyleSection() {
             })}
           </div>
 
-          {/* Active Module Panel */}
-          <div className="rounded-3xl border border-purple-100 bg-white p-6 sm:p-10 shadow-[0_18px_50px_rgba(109,40,217,0.08)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-5">
+          {/* Active Module Panel with Highlighted Keywords & Software Screenshot */}
+          <div className="rounded-3xl border border-purple-100 bg-[#FAF9FF] p-6 sm:p-10 shadow-[0_18px_50px_rgba(109,40,217,0.06)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-6 space-y-4">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
                   {current.eyebrow}
                 </p>
@@ -185,7 +272,19 @@ export function PersonalkollenStyleSection() {
                   {current.description}
                 </p>
 
-                <ul className="space-y-2.5 pt-2">
+                {/* Highlighted Keywords */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {current.keywords.map((kw) => (
+                    <span
+                      key={kw}
+                      className="rounded-full border border-purple-200 bg-white px-3 py-1 text-[11.5px] font-bold text-[#6D28D9] shadow-2xs"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+
+                <ul className="space-y-2 pt-2">
                   {current.bullets.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-2.5 text-[13.5px] text-[#374151]">
                       <CheckCircle2 className="h-4 w-4 text-[#7C3AED] shrink-0 mt-0.5" />
@@ -193,53 +292,53 @@ export function PersonalkollenStyleSection() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="pt-2">
+                  <Link
+                    href="/platform-details"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] hover:underline"
+                  >
+                    <span>
+                      {sv
+                        ? "Se detaljerade löne- och budgetberäkningar"
+                        : "View detailed payroll & budget calculations"}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-purple-100 bg-gradient-to-b from-[#FAF9FF] to-[#F3EEFC] p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-purple-200/60 pb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
-                      {current.previewTitle}
-                    </span>
-                    <Sparkles className="h-4 w-4 text-[#7C3AED]" />
-                  </div>
-
-                  <div className="space-y-3">
-                    {current.previewStats.map((stat) => (
-                      <div
-                        key={stat.label}
-                        className="flex items-center justify-between rounded-xl border border-white bg-white/90 px-4 py-3 shadow-2xs"
-                      >
-                        <div>
-                          <p className="text-[11.5px] font-medium text-[#6B7280]">{stat.label}</p>
-                          <p className="text-[11px] font-semibold text-[#7C3AED] mt-0.5">{stat.note}</p>
-                        </div>
-                        <p className="text-[18px] font-extrabold tracking-tight text-[#0F172A]">
-                          {stat.value}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-purple-200/80 bg-white shadow-[0_20px_45px_rgba(109,40,217,0.14)]">
+                  <img
+                    src={current.image}
+                    alt={current.imageAlt}
+                    className="w-full h-[260px] sm:h-[310px] object-cover object-top"
+                  />
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Part 2: Analytics & Ecosystem Integrations */}
+        {/* Part 2: Ecosystem & Insights */}
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2.5">
               <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
                 <Plug className="h-4 w-4" />
-                <span>ECOSYSTEM &amp; INSIGHTS</span>
+                <span>{sv ? "INTEGRATIONER & INSIKTER" : "ECOSYSTEM & INSIGHTS"}</span>
               </div>
               <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
-                Connected to your POS, bookings &amp; accounting.
+                {sv
+                  ? "Koppla samman kassa, bordsbokning och ekonomi."
+                  : "Connected to your POS, bookings & accounting."}
               </h2>
             </div>
             <p className="max-w-md text-[14.5px] text-[#4B5563]">
-              Combine sales, table reservations, and labor costs in real time so you can protect margins on every service.
+              {sv
+                ? "Samla försäljning, bordsbokningar och personalkostnader i realtid för bättre lönsamhet."
+                : "Combine sales, reservations, and labor costs in real time to protect margins on every service."}
             </p>
           </div>
 
@@ -247,7 +346,7 @@ export function PersonalkollenStyleSection() {
             {integrations.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-purple-100 bg-white p-6 shadow-[0_8px_24px_rgba(109,40,217,0.05)] flex flex-col justify-between"
+                className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-6 shadow-[0_8px_24px_rgba(109,40,217,0.04)] flex flex-col justify-between"
               >
                 <div>
                   <p className="text-[10.5px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-2">
@@ -258,11 +357,11 @@ export function PersonalkollenStyleSection() {
                     {item.description}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-purple-50">
+                <div className="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-purple-100/80">
                   {item.badges.map((b) => (
                     <span
                       key={b}
-                      className="rounded-md bg-[#F5F3FF] border border-[#DDD6FE] px-2.5 py-1 text-[10.5px] font-mono font-semibold text-[#5B21B6]"
+                      className="rounded-md bg-white border border-[#DDD6FE] px-2.5 py-1 text-[10.5px] font-mono font-semibold text-[#5B21B6]"
                     >
                       {b}
                     </span>
@@ -275,35 +374,51 @@ export function PersonalkollenStyleSection() {
 
         {/* Part 3: Swedish Hospitality Compliance & Support Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-purple-100 bg-white p-5 space-y-2">
+          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
             <FileCheck2 className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">Skatteverket Ledger</h4>
+            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
+              {sv ? "Skatteverket Personalliggare" : "Skatteverket Ledger"}
+            </h4>
             <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              Approved digital personalliggare with timestamped audit logs for every shift.
+              {sv
+                ? "Godkänd digital personalliggare med tidsstämplade loggar."
+                : "Approved digital personalliggare with timestamped audit logs."}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-purple-100 bg-white p-5 space-y-2">
+          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
             <ShieldCheck className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">Visita / HRF Ready</h4>
+            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
+              {sv ? "Stöd för Visita / HRF" : "Visita / HRF Ready"}
+            </h4>
             <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              Automatic OB supplements, holiday pay, and overtime under Swedish agreements.
+              {sv
+                ? "Automatiska beräkningar av OB, semester och övertid."
+                : "Automatic OB supplements, holiday pay, and overtime."}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-purple-100 bg-white p-5 space-y-2">
+          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
             <AlertTriangle className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">Rest-Rule Alerts</h4>
+            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
+              {sv ? "Varningar för viloregler" : "Rest-Rule Alerts"}
+            </h4>
             <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              Built-in warnings if a draft roster violates daily or weekly rest periods.
+              {sv
+                ? "Varningar vid avvikelser från dygns- och veckovila."
+                : "Built-in warnings if a draft roster violates daily or weekly rest."}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-purple-100 bg-white p-5 space-y-2">
+          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
             <HeadphonesIcon className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">4.9/5 Support</h4>
+            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
+              {sv ? "Personlig & mänsklig support" : "Dedicated Human Support"}
+            </h4>
             <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              Accessible, hospitality-trained support in both Swedish and English.
+              {sv
+                ? "Tillgänglig support på svenska och engelska."
+                : "Accessible, hospitality-trained support in Swedish and English."}
             </p>
           </div>
         </div>
@@ -311,4 +426,3 @@ export function PersonalkollenStyleSection() {
     </section>
   );
 }
-

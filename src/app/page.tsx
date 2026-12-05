@@ -1,11 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { OperationsSection } from "@/components/OperationsSection";
-import { PersonalkollenStyleSection } from "@/components/PersonalkollenStyleSection";
-import { WorkforceShowcaseSection } from "@/components/WorkforceShowcaseSection";
 import { IntelligenceSection } from "@/components/IntelligenceSection";
+import { WorkforceShowcaseSection } from "@/components/WorkforceShowcaseSection";
+import { PersonalkollenStyleSection } from "@/components/PersonalkollenStyleSection";
 import { MultiLocationSection } from "@/components/MultiLocationSection";
-// import { MobileExperienceSection } from "@/components/MobileExperienceSection";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
 
@@ -16,12 +15,10 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <OperationsSection />
-        <PersonalkollenStyleSection />
-        <WorkforceShowcaseSection />
         <IntelligenceSection />
+        <WorkforceShowcaseSection />
+        <PersonalkollenStyleSection />
         <MultiLocationSection />
-        {/* Temporarily hidden */}
-        {/* <MobileExperienceSection /> */}
         <CtaSection />
       </main>
       <Footer />
