@@ -37,7 +37,7 @@ export function PersonalkollenStyleSection() {
             "Automatisk varning vid brott mot dygns- och veckovila",
             "Personalen byter eller tar lediga pass direkt i appen",
           ],
-          image: "/images/sheduling.jpeg",
+          image: "/images/shedule.jpg",
           imageAlt: "Arbetto Schemaläggning",
         },
         {
@@ -109,7 +109,7 @@ export function PersonalkollenStyleSection() {
             "Automatic alerts for daily & weekly rest rules (dygns- & veckovila)",
             "Staff view shifts, submit availability, swap or claim open shifts in the mobile app",
           ],
-          image: "/images/sheduling.jpeg",
+          image: "/images/shedule.jpg",
           imageAlt: "Arbetto Weekly Scheduling",
         },
         {

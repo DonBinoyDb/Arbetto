@@ -156,7 +156,7 @@ export function WorkforceShowcaseSection() {
             <div className="rounded-2xl border-2 border-[#7C3AED] bg-white overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.18)]">
               <div className="relative">
                 <img
-                  src="/images/sheduling.jpeg"
+                  src="/images/shedule.jpg"
                   alt="Department Scheduling Grid"
                   className="w-full h-[170px] object-cover object-top border-b border-[#EDE9FE]"
                 />

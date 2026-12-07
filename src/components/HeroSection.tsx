@@ -172,7 +172,7 @@ export function HeroSection() {
 
               <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[28px]">
                 <img
-                  src="/images/sheduling.jpeg"
+                  src="/images/shedule.jpg"
                   alt="Arbetto Weekly Department Scheduling Grid"
                   className="w-full h-auto block contrast-[1.04] saturate-[1.08] transition-transform duration-700"
                 />
