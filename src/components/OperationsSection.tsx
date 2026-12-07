@@ -33,6 +33,11 @@ export function OperationsSection() {
           icon: Users,
         },
         {
+          title: "Schemaläggning",
+          description: "Planera arbetspass och optimera din tid.",
+          icon: CalendarDays,
+        },
+        {
           title: "Betalningar",
           description: "Snabba och säkra betalningar.",
           icon: CreditCard,
@@ -41,11 +46,6 @@ export function OperationsSection() {
           title: "Rapporter",
           description: "Realtidsdata som hjälper din verksamhet växa.",
           icon: BarChart3,
-        },
-        {
-          title: "Schemaläggning",
-          description: "Planera arbetspass och optimera din tid.",
-          icon: CalendarDays,
         },
       ]
     : [
@@ -65,6 +65,11 @@ export function OperationsSection() {
           icon: Users,
         },
         {
+          title: "Scheduling",
+          description: "Plan shifts and stay fully covered.",
+          icon: CalendarDays,
+        },
+        {
           title: "Payments",
           description: "Integrated, fast and secure payments.",
           icon: CreditCard,
@@ -73,11 +78,6 @@ export function OperationsSection() {
           title: "Reports",
           description: "Real-time insights to grow your business.",
           icon: BarChart3,
-        },
-        {
-          title: "Scheduling",
-          description: "Plan shifts and stay fully covered.",
-          icon: CalendarDays,
         },
       ];
 

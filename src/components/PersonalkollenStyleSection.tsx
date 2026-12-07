@@ -49,7 +49,7 @@ export function PersonalkollenStyleSection() {
           title: "Personalliggare redo för Skatteverket.",
           description:
             "Stämpla in och ut via mobil, surfplatta eller terminal. Avvikelser fångas upp automatiskt för snabb attest.",
-          keywords: ["Skatteverket-redo", "Bevarade stämplar", "Avvikelsekoll", "VAB & Sjuk"],
+          keywords: ["Skatteverket-redo", "Sparade tidstämplingar", "Avvikelsekoll", "VAB & Sjuk"],
           bullets: [
             "Godkänd digital personalliggare med tidsstämplade loggar",
             "Identifierar sena ankomster, övertid och missade stämplingar",
@@ -220,7 +220,7 @@ export function PersonalkollenStyleSection() {
 
   return (
     <section className="py-20 lg:py-24 bg-white border-t border-purple-100/80">
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 space-y-20">
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 space-y-12">
         {/* Part 1: Schedule, Time & Payroll in One Platform */}
         <div>
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
@@ -317,7 +317,7 @@ export function PersonalkollenStyleSection() {
                   <img
                     src={current.image}
                     alt={current.imageAlt}
-                    className="w-full h-[260px] sm:h-[310px] object-cover object-top"
+                    className="w-full h-auto block object-contain"
                   />
                 </div>
               </div>
@@ -325,47 +325,53 @@ export function PersonalkollenStyleSection() {
           </div>
         </div>
 
-        {/* Part 2: Ecosystem & Insights */}
-        <div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-                <Plug className="h-4 w-4" />
-                <span>{sv ? "INTEGRATIONER & INSIKTER" : "ECOSYSTEM & INSIGHTS"}</span>
+        {/* Part 2 & 3: Tightened Keyword-Heavy Ecosystem + Built-In Compliance */}
+        <div className="rounded-3xl border border-purple-200/80 bg-gradient-to-b from-[#FAF9FF] to-white p-6 sm:p-10 shadow-[0_14px_40px_rgba(109,40,217,0.06)] space-y-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-purple-100 pb-6">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
+                <Plug className="h-3.5 w-3.5" />
+                <span>{sv ? "AI-DRIVEN EKOSYSTEM & REGELEFTERLEVNAD" : "AI-POWERED ECOSYSTEM & COMPLIANCE"}</span>
               </div>
-              <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+              <h2 className="text-[24px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
                 {sv
                   ? "Koppla samman kassa, bordsbokning och ekonomi."
                   : "Connected to your POS, bookings & accounting."}
               </h2>
             </div>
-            <p className="max-w-md text-[14.5px] text-[#4B5563]">
-              {sv
-                ? "Samla försäljning, bordsbokningar och personalkostnader i realtid för bättre lönsamhet."
-                : "Combine sales, reservations, and labor costs in real time to protect margins on every service."}
-            </p>
+            <div className="flex flex-wrap gap-2">
+              {(sv
+                ? ["Realtid", "AI-driven", "Kassasystem (POS)", "Gästplanering", "Fortnox", "Visma"]
+                : ["Real-Time", "AI-Powered", "POS Sync", "Guest Planning", "Fortnox", "Visma"]
+              ).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full bg-purple-100/80 px-3 py-1 text-[11.5px] font-bold text-[#6D28D9]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {integrations.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-6 shadow-[0_8px_24px_rgba(109,40,217,0.04)] flex flex-col justify-between"
+                className="rounded-2xl border border-purple-200/70 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md flex flex-col justify-between"
               >
                 <div>
-                  <p className="text-[10.5px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-2">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1.5">
                     {item.category}
                   </p>
-                  <h3 className="text-[17px] font-bold text-[#0F172A] mb-2">{item.title}</h3>
-                  <p className="text-[13.5px] leading-relaxed text-[#4B5563]">
-                    {item.description}
-                  </p>
+                  <h3 className="text-[16px] font-extrabold text-[#0F172A] mb-1.5">{item.title}</h3>
+                  <p className="text-[13px] leading-snug text-[#4B5563]">{item.description}</p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-purple-100/80">
+                <div className="flex flex-wrap gap-1.5 pt-4 mt-4 border-t border-purple-50">
                   {item.badges.map((b) => (
                     <span
                       key={b}
-                      className="rounded-md bg-white border border-[#DDD6FE] px-2.5 py-1 text-[10.5px] font-mono font-semibold text-[#5B21B6]"
+                      className="rounded-md bg-[#F5F3FF] border border-[#DDD6FE] px-2.5 py-0.5 text-[10.5px] font-mono font-semibold text-[#5B21B6]"
                     >
                       {b}
                     </span>
@@ -374,56 +380,64 @@ export function PersonalkollenStyleSection() {
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Part 3: Swedish Hospitality Compliance & Support Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
-            <FileCheck2 className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
-              {sv ? "Skatteverket Personalliggare" : "Skatteverket Ledger"}
-            </h4>
-            <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              {sv
-                ? "Godkänd digital personalliggare med tidsstämplade loggar."
-                : "Approved digital personalliggare with timestamped audit logs."}
-            </p>
-          </div>
+          {/* Tightly Connected Compliance & Support Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-purple-100/80">
+            <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <FileCheck2 className="h-4 w-4 text-[#7C3AED]" />
+                <h4 className="text-[13.5px] font-bold text-[#0F172A]">
+                  {sv ? "Skatteverket Personalliggare" : "Skatteverket Ledger"}
+                </h4>
+              </div>
+              <p className="text-[12px] text-[#4B5563] leading-snug">
+                {sv
+                  ? "Godkänd digital personalliggare · tidsstämplade loggar."
+                  : "Approved digital personalliggare · timestamped audit logs."}
+              </p>
+            </div>
 
-          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
-            <ShieldCheck className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
-              {sv ? "Stöd för Visita / HRF" : "Visita / HRF Ready"}
-            </h4>
-            <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              {sv
-                ? "Automatiska beräkningar av OB, semester och övertid."
-                : "Automatic OB supplements, holiday pay, and overtime."}
-            </p>
-          </div>
+            <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-[#7C3AED]" />
+                <h4 className="text-[13.5px] font-bold text-[#0F172A]">
+                  {sv ? "Stöd för Visita / HRF" : "Visita / HRF Ready"}
+                </h4>
+              </div>
+              <p className="text-[12px] text-[#4B5563] leading-snug">
+                {sv
+                  ? "Automatisk OB, semesterersättning & övertid."
+                  : "Automatic OB supplements, holiday pay & overtime."}
+              </p>
+            </div>
 
-          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
-            <AlertTriangle className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
-              {sv ? "Varningar för viloregler" : "Rest-Rule Alerts"}
-            </h4>
-            <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              {sv
-                ? "Varningar vid avvikelser från dygns- och veckovila."
-                : "Built-in warnings if a draft roster violates daily or weekly rest."}
-            </p>
-          </div>
+            <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-[#7C3AED]" />
+                <h4 className="text-[13.5px] font-bold text-[#0F172A]">
+                  {sv ? "Varningar för viloregler" : "Rest-Rule Alerts"}
+                </h4>
+              </div>
+              <p className="text-[12px] text-[#4B5563] leading-snug">
+                {sv
+                  ? "Automatisk kontroll av dygns- och veckovila."
+                  : "Built-in daily & weekly rest-period alerts."}
+              </p>
+            </div>
 
-          <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-5 space-y-2">
-            <HeadphonesIcon className="h-5 w-5 text-[#7C3AED]" />
-            <h4 className="text-[14.5px] font-bold text-[#0F172A]">
-              {sv ? "Personlig & mänsklig support" : "Dedicated Human Support"}
-            </h4>
-            <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              {sv
-                ? "Tillgänglig support på svenska och engelska, med god förståelse för restaurangbranschen."
-                : "Accessible, hospitality-trained support in Swedish and English."}
-            </p>
+            <div className="rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <HeadphonesIcon className="h-4 w-4 text-[#7C3AED]" />
+                <h4 className="text-[13.5px] font-bold text-[#0F172A]">
+                  {sv ? "Personlig & mänsklig support" : "Dedicated Human Support"}
+                </h4>
+              </div>
+              <p className="text-[12px] text-[#4B5563] leading-snug">
+                {sv
+                  ? "Svenska & engelska · branschkunnig support."
+                  : "Swedish & English · hospitality-trained support."}
+              </p>
+            </div>
           </div>
         </div>
       </div>

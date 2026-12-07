@@ -217,8 +217,8 @@ export function WorkforceShowcaseSection() {
             </h2>
             <p className="text-[15px] text-slate-600 mt-4">
               {sv
-                ? "AI-stödd personalhantering från digital stämpelklocka till svensk löneexport."
-                : "AI-powered workforce orchestration from live punch clocks to Swedish payroll compliance."}
+                ? "AI-stödd personalhantering från digital stämpelklocka till enhetlig lönerapport."
+                : "AI-powered workforce orchestration from live punch clocks to unified payroll reporting."}
             </p>
           </div>
 
@@ -248,7 +248,7 @@ export function WorkforceShowcaseSection() {
                 </p>
                 <div className="pt-4 border-t border-[#F5F3FF] text-xs font-bold text-[#5B21B6] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
-                  <span>{sv ? "Bevarade tidsstämplar" : "No Overwrites · Raw Preservation"}</span>
+                  <span>{sv ? "Sparade tidstämplingar" : "No Overwrites · Raw Preservation"}</span>
                 </div>
               </div>
             </div>
@@ -397,13 +397,15 @@ export function WorkforceShowcaseSection() {
               <div className="relative overflow-hidden rounded-b-[16px] sm:rounded-b-[22px] bg-black">
                 <video
                   ref={videoRef}
-                  src="/images/project-overview.av1#t=0.001"
                   controls
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   poster="/images/video-thumbnail.jpg"
                   className="w-full h-auto aspect-video object-cover block"
-                />
+                >
+                  <source src="/images/project-overview.webm" type="video/webm" />
+                  <source src="/images/project-overview.av1" type="video/webm" />
+                </video>
 
                 <button
                   type="button"
