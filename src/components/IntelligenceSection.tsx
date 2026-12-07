@@ -6,47 +6,85 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const aiExamples = [
   {
-    id: "service",
-    labelEn: "Tomorrow's service staffing",
-    labelSv: "Morgondagens serveringsbemanning",
-    questionSv: "Hur många jobbar i serveringen imorgon och hur ser deras tider och OB ut?",
+    id: "scheduling",
+    labelEn: "1. Employee Scheduling",
+    labelSv: "1. Schemaläggning",
+    questionSv: "Lägg till ett kvällspass för Emma Lindberg i serveringen på fredag 17:00–23:00.",
     answerSv:
-      "Imorgon jobbar 6 personer i serveringen (44,5 h totalt): 2 lunchpass (10:30–16:00), 3 kvällspass (16:30–23:30) och 1 stängningspass till 01:00. OB-tillägg efter kl. 20:00 beräknas automatiskt för 4 pass (14 OB-timmar).",
-    questionEn: "How many people are working service tomorrow, and what are their hours and OB supplements?",
+      "Klart! Jag har skapat ett pass för Emma Lindberg i Servering på fredag kl. 17:00–23:00 (6,0 h) och lagt till det i veckoschemat.",
+    questionEn: "Schedule an evening shift for Emma Lindberg in Service this Friday from 17:00 to 23:00.",
     answerEn:
-      "6 staff are scheduled in Service tomorrow (44.5 h total): 2 lunch shifts (10:30–16:00), 3 dinner shifts (16:30–23:30), and 1 closing shift until 01:00. Evening OB after 20:00 is automatically applied to 4 shifts (14 OB hours total).",
+      "Done! I've created a shift for Emma Lindberg in Service on Friday from 17:00–23:00 (6.0 h) and added it to the weekly schedule.",
   },
   {
-    id: "shifts",
-    labelEn: "Most shifts & rest-rule check",
-    labelSv: "Flest pass & viloregler",
-    questionSv: "Vem har flest arbetspass nu på fredag–söndag och bryter något pass mot dygnsvilan?",
+    id: "availability",
+    labelEn: "2. Employee Availability",
+    labelSv: "2. Tillgänglighet",
+    questionSv: "Vem är tillgänglig att ta ett lördagspass i baren kl. 18:00–01:00?",
     answerSv:
-      "Emma Lindberg och Lukas Berg har flest pass (3 pass var, 25,5 h totalt). 1 varning hittad: Lukas stängningspass slutar 01:00 lördag och börjar 09:00 söndag (8 h vila). Flytta söndagspasset till 12:00 för full 11 h dygnsvila.",
-    questionEn: "Who has the most shifts this Friday–Sunday, and do any shifts violate daily rest rules?",
+      "3 medarbetare har angett sig som tillgängliga på lördag kväll: Lukas Berg (Bar), Maja Ek (Bar/Servering) och Oscar Holm (Bar). Lukas har inga andra pass den dagen.",
+    questionEn: "Who is available to cover a Bar shift this Saturday from 18:00 to 01:00?",
     answerEn:
-      "Emma Lindberg and Lukas Berg have the most shifts (3 shifts each, 25.5 h total). 1 warning found: Lukas finishes at 01:00 Saturday and starts at 09:00 Sunday (8h rest). Move Sunday's shift to 12:00 for full 11h compliance.",
+      "3 staff members are marked available for Saturday evening: Lukas Berg (Bar), Maja Ek (Bar/Service), and Oscar Holm (Bar). Lukas has no other shifts that day.",
   },
   {
-    id: "documents",
-    labelEn: "Missing documents & contracts",
-    labelSv: "Saknade dokument & avtal",
-    questionSv: "Har jag missat att ladda upp några dokument, eller saknar någon personal signerat anställningsavtal?",
+    id: "employee-dashboard",
+    labelEn: "3. Employee Dashboard",
+    labelSv: "3. Medarbetaröversikt",
+    questionSv: "Visa en sammanfattning av Sara Holms arbetstimmar och pass den här veckan.",
     answerSv:
-      "Ja, 2 poster kräver åtgärd: Sara Holm saknar signerat digitalt anställningsavtal (anställningsbevis), och Emil Nordin behöver ladda upp sitt certifikat före lönekörningen den 25:e.",
-    questionEn: "Have I missed uploading any documents, or is anyone missing a signed employment contract?",
+      "Sara Holm (Kök): 4 schemalagda pass denna vecka, totalt 32,0 arbetstimmar (tis, ons, fre, lör). Senaste passet: onsdag 10:00–18:00 (godkänt).",
+    questionEn: "Show me a summary of Sara Holm's working hours and shifts for this week.",
     answerEn:
-      "Yes, 2 items need attention: Sara Holm is missing a signed digital employment contract (anställningsbevis), and Emil Nordin needs to upload his certificate before the 25th payroll run.",
+      "Sara Holm (Kitchen): 4 scheduled shifts this week totaling 32.0 working hours (Tue, Wed, Fri, Sat). Latest completed shift: Wednesday 10:00–18:00.",
+  },
+  {
+    id: "department-dashboard",
+    labelEn: "4. Department Dashboard",
+    labelSv: "4. Avdelningsöversikt",
+    questionSv: "Hur ser bemanningsöversikten ut för avdelningen Servering imorgon?",
+    answerSv:
+      "Servering imorgon: 6 aktiva medarbetare schemalagda (44,5 h totalt) — 2 lunchpass (10:30–16:00) och 4 kvällspass (16:30–23:30). Alla pass är täckta.",
+    questionEn: "Give me the department workforce summary for Service tomorrow.",
+    answerEn:
+      "Service tomorrow: 6 active employees scheduled (44.5 h total) — 2 lunch shifts (10:30–16:00) and 4 evening shifts (16:30–23:30). All shifts are covered.",
+  },
+  {
+    id: "attendance",
+    labelEn: "5. Attendance Tracking",
+    labelSv: "5. Närvarospårning",
+    questionSv: "Vilka har stämplat in för dagens lunchservice och hur ser närvarostatusen ut?",
+    answerSv:
+      "8 av 8 schemalagda medarbetare är instämplade (Kök: 4, Servering: 3, Bar: 1). Alla stämplade in i tid, och 2 medarbetare är just nu på registrerad rast.",
+    questionEn: "Check today's lunch service attendance records and current clock-in status.",
+    answerEn:
+      "8 of 8 scheduled employees are clocked in (Kitchen: 4, Service: 3, Bar: 1). All clocked in on time, and 2 employees are currently on a logged break.",
   },
 ];
 
 export function IntelligenceSection() {
   const { lang } = useLanguage();
   const sv = lang === "sv";
-  const [selectedId, setSelectedId] = useState("service");
+  const [selectedId, setSelectedId] = useState("scheduling");
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const activeExample = aiExamples.find((ex) => ex.id === selectedId) ?? aiExamples[0];
+
+  const capabilities = sv
+    ? [
+        "Schemaläggning via chatt",
+        "Tillgänglighetskontroll",
+        "Medarbetaröversikt",
+        "Avdelningsöversikt",
+        "Närvarospårning",
+      ]
+    : [
+        "Employee Scheduling",
+        "Employee Availability",
+        "Employee Dashboard",
+        "Department Dashboard",
+        "Attendance Tracking",
+      ];
 
   return (
     <section id="intelligence" className="relative overflow-hidden bg-[#100622] py-20 lg:py-24 text-white">
@@ -79,52 +117,43 @@ export function IntelligenceSection() {
 
       <div className="relative mx-auto max-w-[1220px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Copy + Scheduling/Staff Insight Cards */}
+          {/* Left Copy + 5 Core AI Assistant Capabilities */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-purple-200 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-purple-300" />
-              ARBETTO INTELLIGENCE
+              ARBETTO COPILOT
             </div>
 
             <h2 className="text-[32px] leading-[1.15] font-extrabold tracking-[-0.025em] text-white sm:text-[40px]">
-              {sv ? "Smartare restaurangdrift med AI." : "Smarter restaurant operations with AI."}
+              {sv ? "Smartare personalhantering med AI." : "Smarter workforce management with AI."}
             </h2>
 
             <p className="max-w-[430px] text-[15px] leading-[1.65] text-purple-100/80">
               {sv
-                ? "Från smarta schemakontroller till personal- och dokumentöversikt. Arbetto Copilot hjälper dig fatta snabbare och mer välgrundade beslut direkt i vardagen."
-                : "From smart roster checks to staff and document insights, Arbetto Copilot helps you make faster, smarter workforce decisions every day."}
+                ? "Hantera scheman, kontrollera tillgänglighet, se medarbetar- och avdelningsöversikter samt följ närvaro direkt via naturliga samtal – utan att hoppa mellan sidor."
+                : "Manage schedules, check availability, view employee and department summaries, and track attendance through natural conversation — without navigating multiple pages."}
             </p>
 
-            {/* Built-Feature Insight Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-              <div className="rounded-2xl border border-purple-300/25 bg-white/[0.08] p-4 backdrop-blur-md">
-                <div className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/30 text-purple-200">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <h3 className="text-[14px] font-bold text-white">
-                  {sv ? "Schemainsikter" : "Smart Roster Insights"}
-                </h3>
-                <p className="mt-1 text-[12px] text-purple-100/80">
-                  {sv
-                    ? "1 pass flaggat för dygnsvila & OB."
-                    : "1 shift flagged for rest-rule & OB check."}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-purple-300/25 bg-white/[0.08] p-4 backdrop-blur-md">
-                <div className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/30 text-purple-200">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <h3 className="text-[14px] font-bold text-white">
-                  {sv ? "Personal & Dokument" : "Staff & Documents"}
-                </h3>
-                <p className="mt-1 text-[12px] text-purple-100/80">
-                  {sv
-                    ? "1 osignerat avtal & 1 saknat certifikat."
-                    : "1 unsigned contract & 1 missing certificate."}
-                </p>
-              </div>
+            {/* 5 Core Capabilities Pills */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {capabilities.map((cap, idx) => {
+                const example = aiExamples[idx];
+                const isSelected = example?.id === selectedId;
+                return (
+                  <button
+                    key={cap}
+                    type="button"
+                    onClick={() => example && setSelectedId(example.id)}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                      isSelected
+                        ? "border-purple-300 bg-[#7C3AED] text-white shadow-md"
+                        : "border-purple-300/25 bg-white/[0.08] text-purple-100/85 hover:bg-white/[0.14]"
+                    }`}
+                  >
+                    {cap}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -142,7 +171,7 @@ export function IntelligenceSection() {
                       {sv ? "Arbetto Copilot (AI-assistent)" : "Arbetto Copilot (AI Assistant)"}
                     </p>
                     <p className="text-[10.5px] text-purple-200/75">
-                      {sv ? "Live-exempel från restaurangchefen" : "Live manager dialogue example"}
+                      {sv ? "Välj funktion för att se exempel" : "Select a capability to preview"}
                     </p>
                   </div>
                 </div>

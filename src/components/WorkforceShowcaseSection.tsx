@@ -403,6 +403,7 @@ export function WorkforceShowcaseSection() {
                   poster="/images/video-thumbnail.jpg"
                   className="w-full h-auto aspect-video object-cover block"
                 >
+                  <source src="/images/project-overview.mp4" type="video/mp4" />
                   <source src="/images/project-overview.webm" type="video/webm" />
                   <source src="/images/project-overview.av1" type="video/webm" />
                 </video>
