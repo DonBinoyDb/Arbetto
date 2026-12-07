@@ -6,44 +6,44 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const aiExamples = [
   {
-    id: "weekend",
-    labelEn: "Weekend staffing & forecast",
-    labelSv: "Helgbemanning & prognos",
-    questionSv: "Hur ser bemanningen och personalkostnaden ut inför fredag–lördag?",
+    id: "service",
+    labelEn: "Tomorrow's service staffing",
+    labelSv: "Morgondagens serveringsbemanning",
+    questionSv: "Hur många jobbar i serveringen imorgon och hur ser deras tider och OB ut?",
     answerSv:
-      "Baserat på 148 bordsbokningar förväntas 18 % högre försäljning i helgen. Lägg till 1 extra serveringspass (18:00–23:00) för att hålla personalkostnaden på 24,2 % av budget.",
-    questionEn: "How are our staffing levels and labor cost looking for Friday–Saturday?",
+      "Imorgon jobbar 6 personer i serveringen (44,5 h totalt): 2 lunchpass (10:30–16:00), 3 kvällspass (16:30–23:30) och 1 stängningspass till 01:00. OB-tillägg efter kl. 20:00 beräknas automatiskt för 4 pass (14 OB-timmar).",
+    questionEn: "How many people are working service tomorrow, and what are their hours and OB supplements?",
     answerEn:
-      "Based on 148 table bookings, we forecast 18% higher volume this weekend. Add 1 extra floor shift (18:00–23:00) to keep labor cost at 24.2% of budget.",
+      "6 staff are scheduled in Service tomorrow (44.5 h total): 2 lunch shifts (10:30–16:00), 3 dinner shifts (16:30–23:30), and 1 closing shift until 01:00. Evening OB after 20:00 is automatically applied to 4 shifts (14 OB hours total).",
   },
   {
-    id: "inventory",
-    labelEn: "Kitchen inventory alert",
-    labelSv: "Lagervarning i köket",
-    questionSv: "Vilka råvaror riskerar att ta slut före helgservicen?",
+    id: "shifts",
+    labelEn: "Most shifts & rest-rule check",
+    labelSv: "Flest pass & viloregler",
+    questionSv: "Vem har flest arbetspass nu på fredag–söndag och bryter något pass mot dygnsvilan?",
     answerSv:
-      "Kycklingfilé är nere på 4 kg (räcker ca 1 service). Arbetto rekommenderar en beställning på 18 kg före torsdag kl. 14:00.",
-    questionEn: "Which ingredients are running low before weekend service?",
+      "Emma Lindberg och Lukas Berg har flest pass (3 pass var, 25,5 h totalt). 1 varning hittad: Lukas stängningspass slutar 01:00 lördag och börjar 09:00 söndag (8 h vila). Flytta söndagspasset till 12:00 för full 11 h dygnsvila.",
+    questionEn: "Who has the most shifts this Friday–Sunday, and do any shifts violate daily rest rules?",
     answerEn:
-      "Chicken fillet is down to 4 kg (about 1 service left). Arbetto recommends placing a 18 kg supplier order before Thursday 14:00.",
+      "Emma Lindberg and Lukas Berg have the most shifts (3 shifts each, 25.5 h total). 1 warning found: Lukas finishes at 01:00 Saturday and starts at 09:00 Sunday (8h rest). Move Sunday's shift to 12:00 for full 11h compliance.",
   },
   {
-    id: "rest",
-    labelEn: "Rest-rule & OB check",
-    labelSv: "Kontroll av viloregler & OB",
-    questionSv: "Finns det några brott mot dygnsvilan i nästa veckas schema?",
+    id: "documents",
+    labelEn: "Missing documents & contracts",
+    labelSv: "Saknade dokument & avtal",
+    questionSv: "Har jag missat att ladda upp några dokument, eller saknar någon personal signerat anställningsavtal?",
     answerSv:
-      "1 varning hittad: Passet för Kök #2 slutar 01:00 lördag och börjar 09:00 söndag (8 h vila). Byt till 12:00-passet för full 11 h dygnsvila.",
-    questionEn: "Are there any daily rest-rule violations in next week's draft roster?",
+      "Ja, 2 poster kräver åtgärd: Sara Holm saknar signerat digitalt anställningsavtal (anställningsbevis), och Emil Nordin behöver ladda upp sitt certifikat före lönekörningen den 25:e.",
+    questionEn: "Have I missed uploading any documents, or is anyone missing a signed employment contract?",
     answerEn:
-      "1 warning found: Kitchen #2 finishes at 01:00 Saturday and starts at 09:00 Sunday (8h rest). Move to the 12:00 shift for full 11h compliance.",
+      "Yes, 2 items need attention: Sara Holm is missing a signed digital employment contract (anställningsbevis), and Emil Nordin needs to upload his certificate before the 25th payroll run.",
   },
 ];
 
 export function IntelligenceSection() {
   const { lang } = useLanguage();
   const sv = lang === "sv";
-  const [selectedId, setSelectedId] = useState("weekend");
+  const [selectedId, setSelectedId] = useState("service");
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const activeExample = aiExamples.find((ex) => ex.id === selectedId) ?? aiExamples[0];
@@ -79,7 +79,7 @@ export function IntelligenceSection() {
 
       <div className="relative mx-auto max-w-[1220px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Copy + Forecast/Alert Cards */}
+          {/* Left Copy + Scheduling/Staff Insight Cards */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-purple-200 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-purple-300" />
@@ -92,21 +92,23 @@ export function IntelligenceSection() {
 
             <p className="max-w-[430px] text-[15px] leading-[1.65] text-purple-100/80">
               {sv
-                ? "Från efterfrågeprognoser till lageraviseringar. Arbetto använder AI för att hjälpa dig fatta snabbare och mer välgrundade beslut, optimera verksamheten och ligga steget före."
-                : "From demand forecasts to inventory alerts, Arbetto uses AI to help you make faster, smarter business decisions."}
+                ? "Från smarta schemakontroller till personal- och dokumentöversikt. Arbetto Copilot hjälper dig fatta snabbare och mer välgrundade beslut direkt i vardagen."
+                : "From smart roster checks to staff and document insights, Arbetto Copilot helps you make faster, smarter workforce decisions every day."}
             </p>
 
-            {/* Compact Forecast & Alert Cards */}
+            {/* Built-Feature Insight Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
               <div className="rounded-2xl border border-purple-300/25 bg-white/[0.08] p-4 backdrop-blur-md">
                 <div className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/30 text-purple-200">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <h3 className="text-[14px] font-bold text-white">
-                  {sv ? "Efterfrågeprognos" : "Demand Forecast"}
+                  {sv ? "Schemainsikter" : "Smart Roster Insights"}
                 </h3>
                 <p className="mt-1 text-[12px] text-purple-100/80">
-                  {sv ? "18 % högre tryck i helgen." : "Expect 18% higher orders this weekend."}
+                  {sv
+                    ? "1 pass flaggat för dygnsvila & OB."
+                    : "1 shift flagged for rest-rule & OB check."}
                 </p>
               </div>
 
@@ -115,16 +117,18 @@ export function IntelligenceSection() {
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <h3 className="text-[14px] font-bold text-white">
-                  {sv ? "Lagervarning" : "Inventory Alert"}
+                  {sv ? "Personal & Dokument" : "Staff & Documents"}
                 </h3>
                 <p className="mt-1 text-[12px] text-purple-100/80">
-                  {sv ? "Låg nivå på kyckling (4 kg kvar)." : "Running low on Chicken (4 kg left)."}
+                  {sv
+                    ? "1 osignerat avtal & 1 saknat certifikat."
+                    : "1 unsigned contract & 1 missing certificate."}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Interactive Manager <-> Arbetto AI Assistant Dialogue */}
+          {/* Right: Interactive Manager <-> Arbetto Copilot Dialogue */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-purple-300/25 bg-white/[0.08] p-5 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl space-y-5">
               {/* Header & Scenario Dropdown */}
@@ -134,7 +138,9 @@ export function IntelligenceSection() {
                     <Bot className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-white">Arbetto AI Assistant</p>
+                    <p className="text-xs font-bold text-white">
+                      {sv ? "Arbetto Copilot (AI-assistent)" : "Arbetto Copilot (AI Assistant)"}
+                    </p>
                     <p className="text-[10.5px] text-purple-200/75">
                       {sv ? "Live-exempel från restaurangchefen" : "Live manager dialogue example"}
                     </p>
@@ -153,7 +159,7 @@ export function IntelligenceSection() {
                   </button>
 
                   {dropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-60 rounded-xl border border-purple-300/30 bg-[#1B0D36] p-1.5 shadow-2xl z-30">
+                    <div className="absolute right-0 mt-2 w-64 rounded-xl border border-purple-300/30 bg-[#1B0D36] p-1.5 shadow-2xl z-30">
                       {aiExamples.map((ex) => (
                         <button
                           key={ex.id}
@@ -191,14 +197,14 @@ export function IntelligenceSection() {
                   </div>
                 </div>
 
-                {/* Arbetto AI Answer */}
+                {/* Arbetto Copilot Answer */}
                 <div className="flex items-start gap-3">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#8B3DFF] to-[#6D28D9] text-white shadow-md">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <div className="rounded-2xl rounded-tl-sm border border-purple-400/35 bg-purple-950/60 px-4 py-3.5 text-[13.5px] leading-relaxed text-purple-50">
                     <p className="text-[10px] font-mono uppercase tracking-wider text-purple-300 mb-1">
-                      Arbetto AI
+                      Arbetto Copilot
                     </p>
                     {sv ? activeExample.answerSv : activeExample.answerEn}
                   </div>

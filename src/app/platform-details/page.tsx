@@ -26,19 +26,25 @@ export default function PlatformDetailsPage() {
     {
       step: sv ? "Steg 1" : "Step 1",
       stepNum: "01",
-      role: "Platform Super Admin",
+      role: sv ? "Plattform Super Admin" : "Platform Super Admin",
       desc: sv
         ? "Plattformshantering, onboarding av organisationer och strikt isolerad multi-tenant-arkitektur."
         : "Platform-level management, tenant onboarding, tenant lifecycle & hard deletion.",
       tag: sv ? "Plattformsåtkomst" : "Full Platform Access",
       icon: Globe,
-      badge: "Root Control",
+      badge: sv ? "Systemkontroll" : "Root Control",
       gradient: "from-[#7C3AED] to-[#5B21B6]",
-      items: [
-        "Tenant onboarding and dedicated namespace isolation provisioning",
-        "Platform-wide organization lifecycle & hard deletion control",
-        "Global multi-tenant infrastructure & audit governance",
-      ],
+      items: sv
+        ? [
+            "Onboarding av organisationer och isolerad datanamespace",
+            "Livscykelhantering för organisationer på plattformsnivå",
+            "Global multi-tenant-infrastruktur och säkerhetsrevision",
+          ]
+        : [
+            "Tenant onboarding and dedicated namespace isolation provisioning",
+            "Platform-wide organization lifecycle & hard deletion control",
+            "Global multi-tenant infrastructure & audit governance",
+          ],
     },
     {
       step: sv ? "Steg 2" : "Step 2",
@@ -49,13 +55,19 @@ export default function PlatformDetailsPage() {
         : "Organization settings, locations, departments, employment contracts, and salary configs.",
       tag: sv ? "Organisationsstyrning" : "Org Management",
       icon: Layers,
-      badge: "Org Entity",
+      badge: sv ? "Organisation" : "Org Entity",
       gradient: "from-[#6D28D9] to-[#4C1D95]",
-      items: [
-        "Organization hierarchy setup (locations, departments, roles)",
-        "Employment contracts, salary rules, and Swedish OB rates",
-        "Deterministic payroll export configuration (Fortnox, Visma, CSV & Excel)",
-      ],
+      items: sv
+        ? [
+            "Struktur för restauranger, avdelningar och roller",
+            "Anställningsavtal, löneregler och svenska OB-tillägg",
+            "Konfiguration av löneexport (Fortnox, Visma, CSV & Excel)",
+          ]
+        : [
+            "Organization hierarchy setup (locations, departments, roles)",
+            "Employment contracts, salary rules, and Swedish OB rates",
+            "Deterministic payroll export configuration (Fortnox, Visma, CSV & Excel)",
+          ],
     },
     {
       step: sv ? "Steg 3" : "Step 3",
@@ -66,13 +78,19 @@ export default function PlatformDetailsPage() {
         : "Weekly schedule planning, approving leave/availability, handling attendance exceptions, timesheet approvals.",
       tag: sv ? "Schema & Attest" : "Schedule & Approvals",
       icon: CalendarDays,
-      badge: "Shift Roster",
+      badge: sv ? "Arbetsschema" : "Shift Roster",
       gradient: "from-[#8B5CF6] to-[#6D28D9]",
-      items: [
-        "Weekly department scheduling grid (Kitchen, Bar, Service, Cleaning)",
-        "Overnight shift rollover support & deviation flag handling",
-        "Timesheet reconciliation, manager sign-off, and break calculations",
-      ],
+      items: sv
+        ? [
+            "Veckoscheman per avdelning (Kök, Bar, Servering, Städ)",
+            "Stöd för nattpass över midnatt och avvikelsevarningar",
+            "Tidavstämning, chefsattest och automatisk rastberäkning",
+          ]
+        : [
+            "Weekly department scheduling grid (Kitchen, Bar, Service, Cleaning)",
+            "Overnight shift rollover support & deviation flag handling",
+            "Timesheet reconciliation, manager sign-off, and break calculations",
+          ],
     },
     {
       step: sv ? "Steg 4" : "Step 4",
@@ -83,13 +101,19 @@ export default function PlatformDetailsPage() {
         : "Mobile-friendly portal to view schedules, clock in/out, log breaks, request leave, and set availability.",
       tag: sv ? "Självservice" : "Self-Service",
       icon: UserCheck,
-      badge: "Mobile Portal",
+      badge: sv ? "Mobilportal" : "Mobile Portal",
       gradient: "from-[#4C1D95] to-[#3B0764]",
-      items: [
-        "Mobile self-service portal for schedule viewing and shift updates",
-        "Digital punch clock (clock-in, breaks, clock-out) with raw timestamp preservation",
-        "Leave requests (vacation, sick, VAB, parental) & availability submissions",
-      ],
+      items: sv
+        ? [
+            "Självservice i mobilen för arbetspass och schemaändringar",
+            "Digital stämpelklocka (in, rast, ut) med sparade tidstämplingar",
+            "Frånvaroansökan (semester, sjukdom, VAB, föräldraledighet) & tillgänglighet",
+          ]
+        : [
+            "Mobile self-service portal for schedule viewing and shift updates",
+            "Digital punch clock (clock-in, breaks, clock-out) with raw timestamp preservation",
+            "Leave requests (vacation, sick, VAB, parental) & availability submissions",
+          ],
     },
   ];
 
@@ -183,7 +207,7 @@ export default function PlatformDetailsPage() {
             <div className="rounded-3xl bg-white border border-[#DDD6FE]/80 shadow-[0_16px_50px_-12px_rgba(109,40,217,0.12)] p-6 sm:p-8">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeStep}
+                  key={`${activeStep}-${lang}`}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -192,7 +216,7 @@ export default function PlatformDetailsPage() {
                 >
                   <div className="lg:col-span-5 space-y-3">
                     <span className="inline-block px-3 py-1 rounded-full bg-[#F5F3FF] border border-[#DDD6FE] text-[#6D28D9] font-mono text-xs font-bold">
-                      Stage 0{activeStep + 1} Authority
+                      {sv ? `Nivå 0${activeStep + 1} Behörighet` : `Stage 0${activeStep + 1} Authority`}
                     </span>
                     <h3 className="text-2xl font-extrabold text-[#0F172A]">{currentRole.role}</h3>
                     <p className="text-sm text-slate-600 leading-relaxed">{currentRole.desc}</p>
@@ -203,9 +227,9 @@ export default function PlatformDetailsPage() {
                       <div className="flex items-center justify-between text-xs font-mono font-semibold text-slate-500 pb-2 border-b border-[#EDE9FE]">
                         <span className="text-[#6D28D9] flex items-center gap-1.5">
                           <ShieldCheck className="w-4 h-4 text-[#7C3AED]" />
-                          Enforced Responsibilities
+                          {sv ? "Ansvarsområden" : "Enforced Responsibilities"}
                         </span>
-                        <span>Tenant Isolation Level</span>
+                        <span>{sv ? "Isolerad datanivå" : "Tenant Isolation Level"}</span>
                       </div>
                       <div className="space-y-2.5 pt-1">
                         {currentRole.items.map((line) => (
@@ -249,9 +273,21 @@ export default function PlatformDetailsPage() {
                     <Sparkles className="h-4 w-4 text-[#7C3AED]" />
                   </div>
                   {[
-                    { label: sv ? "Planerad personalkostnad" : "Planned Labor Cost", value: "24.8%", note: "Target: ≤ 26%" },
-                    { label: sv ? "Schemalagda timmar" : "Scheduled Hours", value: "312 h", note: "4 departments" },
-                    { label: sv ? "Viloregelvarningar" : "Rest-Rule Warnings", value: "0", note: "100% compliant" },
+                    {
+                      label: sv ? "Planerad personalkostnad" : "Planned Labor Cost",
+                      value: "24.8%",
+                      note: sv ? "Mål: ≤ 26 %" : "Target: ≤ 26%",
+                    },
+                    {
+                      label: sv ? "Schemalagda timmar" : "Scheduled Hours",
+                      value: "312 h",
+                      note: sv ? "4 avdelningar" : "4 departments",
+                    },
+                    {
+                      label: sv ? "Viloregelvarningar" : "Rest-Rule Warnings",
+                      value: "0",
+                      note: sv ? "100 % godkänd" : "100% compliant",
+                    },
                   ].map((stat) => (
                     <div
                       key={stat.label}
@@ -289,18 +325,28 @@ export default function PlatformDetailsPage() {
                 <img
                   src="/images/sheduling.jpeg"
                   alt="Weekly Department Scheduling Grid"
-                  className="w-full h-[240px] object-cover object-top border-b border-purple-100"
+                  className="w-full h-auto object-contain border-b border-purple-100"
                 />
                 <div className="p-6 space-y-3">
-                  <h3 className="text-lg font-extrabold">Weekly Department-Based Scheduling</h3>
+                  <h3 className="text-lg font-extrabold">
+                    {sv ? "Avdelningsbaserad veckoschemaläggning" : "Weekly Department-Based Scheduling"}
+                  </h3>
                   <ul className="space-y-2 text-xs text-slate-600">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
-                      <span>Grouped by Kitchen, Bar, Service, and Cleaning with overnight shift support.</span>
+                      <span>
+                        {sv
+                          ? "Grupperat per Kök, Bar, Servering och Städ med fullt stöd för nattpass."
+                          : "Grouped by Kitchen, Bar, Service, and Cleaning with overnight shift support."}
+                      </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
-                      <span>Draft, Published, and Archived workflow states with full audit tracking.</span>
+                      <span>
+                        {sv
+                          ? "Utkast, Publicerat och Arkiverat med fullständig spårbarhet."
+                          : "Draft, Published, and Archived workflow states with full audit tracking."}
+                      </span>
                     </li>
                   </ul>
                 </div>
@@ -310,18 +356,28 @@ export default function PlatformDetailsPage() {
                 <img
                   src="/images/admin.jpeg"
                   alt="Timesheet Reconciliation & Payroll Export"
-                  className="w-full h-[240px] object-cover object-top border-b border-purple-100"
+                  className="w-full h-auto object-contain border-b border-purple-100"
                 />
                 <div className="p-6 space-y-3">
-                  <h3 className="text-lg font-extrabold">Timesheet Reconciliation &amp; Payroll Export</h3>
+                  <h3 className="text-lg font-extrabold">
+                    {sv ? "Tidavstämning & Enhetlig lönerapport" : "Timesheet Reconciliation & Payroll Export"}
+                  </h3>
                   <ul className="space-y-2 text-xs text-slate-600">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
-                      <span>Side-by-side comparison of planned vs. actual minutes and unpaid break deductions.</span>
+                      <span>
+                        {sv
+                          ? "Jämförelse sida vid sida mellan planerad tid, stämplad tid och obetalda raster."
+                          : "Side-by-side comparison of planned vs. actual minutes and unpaid break deductions."}
+                      </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
-                      <span>Deterministic OB supplement calculations and Fortnox/Visma CSV &amp; Excel exports.</span>
+                      <span>
+                        {sv
+                          ? "Automatisk OB-beräkning och direkt export till Fortnox, Visma, CSV & Excel."
+                          : "Deterministic OB supplement calculations and Fortnox/Visma CSV & Excel exports."}
+                      </span>
                     </li>
                   </ul>
                 </div>
@@ -335,4 +391,3 @@ export default function PlatformDetailsPage() {
     </div>
   );
 }
-

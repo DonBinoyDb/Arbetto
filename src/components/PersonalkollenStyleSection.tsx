@@ -6,9 +6,8 @@ import {
   CalendarDays,
   Clock,
   Wallet,
-  Coins,
+  Users,
   FileCheck2,
-  Plug,
   ShieldCheck,
   CheckCircle2,
   HeadphonesIcon,
@@ -78,21 +77,21 @@ export function PersonalkollenStyleSection() {
         },
         {
           id: "tips",
-          label: "Personal & Dricks",
-          icon: Coins,
-          eyebrow: "ANSTÄLLNINGSAVTAL & DRICKS",
-          title: "Rättvis dricksfördelning och digitala avtal.",
+          label: "Personal",
+          icon: Users,
+          eyebrow: "DIGITALA ANSTÄLLNINGSAVTAL & PERSONAL",
+          title: "Personaladministration och digitala avtal på ett ställe.",
           description:
-            "Automatisera dricksen efter arbetade timmar eller roll, och samla digitala anställningsavtal på ett säkert ställe.",
-          keywords: ["Dricksfördelning", "Digitala avtal", "Certifikat", "Svenska & Engelska"],
+            "Samla personaluppgifter, roller, digitala anställningsavtal och certifikat på ett och samma säkra ställe.",
+          keywords: ["Digitala avtal", "Personalprofiler", "Certifikat", "Svenska & Engelska"],
           bullets: [
-            "Automatisk dricksfördelning per timme, avdelning eller regel",
-            "Signera och lagra digitala anställningsavtal direkt i plattformen",
-            "Samlad personaldata med skatte-, bankuppgifter och certifikat",
+            "Signera och lagra digitala anställningsavtal (anställningsbevis) direkt i plattformen",
+            "Samlad personalinformation med skatteuppgifter, bankuppgifter och certifikat",
+            "Avdelnings- och rolltillhörighet för kök, bar, servering och städ",
             "Fullt språkstöd på svenska och engelska, både på webben och i mobilappen",
           ],
           image: "/images/rest.jpeg",
-          imageAlt: "Arbetto Personal & Dricks",
+          imageAlt: "Arbetto Personaladministration",
         },
       ]
     : [
@@ -150,17 +149,17 @@ export function PersonalkollenStyleSection() {
         },
         {
           id: "tips",
-          label: "Tips & Personnel",
-          icon: Coins,
-          eyebrow: "DRICKS & DIGITAL CONTRACTS",
-          title: "Fair tip distribution and digital staff records.",
+          label: "Personnel",
+          icon: Users,
+          eyebrow: "PERSONNEL & DIGITAL CONTRACTS",
+          title: "Centralized staff records and digital contracts.",
           description:
-            "Automate tip pooling by hours or role, and store digital employment contracts securely in one place.",
-          keywords: ["Tip Pooling", "Digital Contracts", "Certificates", "EN & SV"],
+            "Keep all employee profiles, roles, digital employment contracts (anställningsbevis), and certifications organized in one secure place.",
+          keywords: ["Digital Contracts", "Staff Profiles", "Certificates", "EN & SV"],
           bullets: [
-            "Automated tip distribution by worked hours, department, or rule",
-            "Sign and store digital employment contracts (anställningsbevis)",
-            "Centralized staff profiles with tax, bank & certificate records",
+            "Sign and store digital employment contracts (anställningsbevis) directly in the platform",
+            "Centralized staff profiles with tax details, bank info & certificates",
+            "Department and role assignments across Kitchen, Bar, Service, and Cleaning",
             "Full Swedish (sv) & English (en) support across both web and mobile app",
           ],
           image: "/images/rest.jpeg",
@@ -168,50 +167,50 @@ export function PersonalkollenStyleSection() {
         },
       ];
 
-  const integrations = sv
+  const payrollHighlights = sv
     ? [
         {
-          category: "KASSASYSTEM (POS)",
-          title: "Försäljning i realtid",
+          category: "KOLLEKTIVAVTAL & OB",
+          title: "Visita / HRF & Unionen",
           description:
-            "Anslut kassan och följ omsättning per arbetstimme med AI-stödda bemanningsprognoser.",
-          badges: ["Försäljning i realtid", "Omsättning / timme", "AI-prognos"],
+            "Automatisk beräkning av OB-tillägg, storhelgstillägg, övertid och semesterersättning enligt svenska avtal.",
+          badges: ["OB-tillägg", "Storhelgstillägg", "Visita / HRF"],
         },
         {
-          category: "BORDSBOKNING",
-          title: "Smart prognos för gästantal",
+          category: "TIDAVSTÄMNING & ATTEST",
+          title: "Planerad vs. stämplad tid",
           description:
-            "Synka bordsbokningar så kök och servering alltid planerar rätt bemanning.",
-          badges: ["Gästantalsprognos", "Belastningsvarning", "Bordsplanering"],
+            "Jämför schemalagda pass med verkliga stämplingar, obetalda raster och godkänn månadens löner med ett klick.",
+          badges: ["Rastavdrag", "Avvikelsekoll", "Chefsattest"],
         },
         {
-          category: "EKONOMI & LÖN",
+          category: "EKONOMI & LÖNEEXPORT",
           title: "Fortnox & Visma",
           description:
-            "Överför avstämda timmar, OB-tillägg och löneunderlag direkt till ditt ekonomisystem.",
+            "Exportera enhetliga lönerapporter med avstämda timmar, OB och frånvaro direkt till Fortnox, Visma, CSV eller Excel.",
           badges: ["Fortnox", "Visma", "CSV & Excel"],
         },
       ]
     : [
         {
-          category: "POS SYSTEMS (KASSASYSTEM)",
-          title: "Live Sales Sync",
+          category: "AGREEMENTS & OB ENGINE",
+          title: "Visita / HRF & Unionen",
           description:
-            "Connect your POS to track revenue per worked hour with AI-powered staffing forecasts.",
-          badges: ["Real-time Sales", "Revenue / Hour", "AI Demand Sync"],
+            "Automatic calculation of evening/night OB supplements, holiday pay, and overtime under Swedish collective agreements.",
+          badges: ["OB Supplements", "Holiday Pay", "Visita / HRF"],
         },
         {
-          category: "BOOKING SYSTEMS (BORDSBOKNING)",
-          title: "Smart Cover Forecasting",
+          category: "TIME RECONCILIATION",
+          title: "Planned vs. Actual Hours",
           description:
-            "Sync table reservations so kitchen and floor managers schedule the exact right team.",
-          badges: ["Cover Forecasts", "Peak Alerts", "Floor Planning"],
+            "Compare scheduled shifts against raw clock-ins, unpaid break deductions, and approve monthly payroll in clicks.",
+          badges: ["Break Deductions", "Deviation Flags", "1-Click Approval"],
         },
         {
-          category: "ACCOUNTING & PAYROLL",
+          category: "ACCOUNTING & PAYROLL EXPORT",
           title: "Fortnox & Visma Ready",
           description:
-            "Send reconciled hours, OB supplements, and salary files directly to Fortnox or Visma.",
+            "Export unified payroll reports with reconciled hours, OB, and absences directly to Fortnox, Visma, CSV, or Excel.",
           badges: ["Fortnox", "Visma", "CSV & Excel"],
         },
       ];
@@ -325,24 +324,24 @@ export function PersonalkollenStyleSection() {
           </div>
         </div>
 
-        {/* Part 2 & 3: Tightened Keyword-Heavy Ecosystem + Built-In Compliance */}
+        {/* Part 2 & 3: Dedicated Payroll & Export + Built-In Compliance */}
         <div className="rounded-3xl border border-purple-200/80 bg-gradient-to-b from-[#FAF9FF] to-white p-6 sm:p-10 shadow-[0_14px_40px_rgba(109,40,217,0.06)] space-y-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-purple-100 pb-6">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-                <Plug className="h-3.5 w-3.5" />
-                <span>{sv ? "AI-DRIVEN EKOSYSTEM & REGELEFTERLEVNAD" : "AI-POWERED ECOSYSTEM & COMPLIANCE"}</span>
+                <Wallet className="h-3.5 w-3.5" />
+                <span>{sv ? "LÖNEHANTERING & REGELEFTERLEVNAD" : "PAYROLL & COMPLIANCE"}</span>
               </div>
               <h2 className="text-[24px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
                 {sv
-                  ? "Koppla samman kassa, bordsbokning och ekonomi."
-                  : "Connected to your POS, bookings & accounting."}
+                  ? "Från godkända tidrapporter till enhetlig lönerapport."
+                  : "From approved timesheets to unified payroll reporting."}
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
               {(sv
-                ? ["Realtid", "AI-driven", "Kassasystem (POS)", "Gästplanering", "Fortnox", "Visma"]
-                : ["Real-Time", "AI-Powered", "POS Sync", "Guest Planning", "Fortnox", "Visma"]
+                ? ["Fortnox", "Visma", "Visita / HRF", "OB-tillägg", "CSV & Excel", "Digitala lönebesked"]
+                : ["Fortnox", "Visma", "Visita / HRF", "OB Supplements", "CSV & Excel", "Digital Payslips"]
               ).map((tag) => (
                 <span
                   key={tag}
@@ -355,7 +354,7 @@ export function PersonalkollenStyleSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {integrations.map((item) => (
+            {payrollHighlights.map((item) => (
               <div
                 key={item.title}
                 className="rounded-2xl border border-purple-200/70 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md flex flex-col justify-between"

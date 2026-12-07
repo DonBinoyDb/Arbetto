@@ -6,48 +6,63 @@ import { ArrowUpRight, Globe, Layers, ShieldCheck, Sparkles, Users } from "lucid
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BookDemoModal } from "@/components/BookDemoModal";
-
-const teamMembers = [
-  {
-    name: "Liju PS",
-    role: "Founder",
-    image: "/images/people/liju.jpg",
-    bio: "Founder of Arbetto, leading the vision to unify restaurant scheduling, live attendance, and Swedish payroll into one intelligent platform.",
-  },
-  {
-    name: "Philip Vaduva",
-    role: "Director",
-    image: "/images/people/philip.jpg",
-    bio: "Directs operations and strategic growth, partnering with hospitality leaders and multi-location restaurant groups.",
-  },
-  {
-    name: "Sreehari PS",
-    role: "AI Engineer",
-    image: "/images/people/sreehari.jpg",
-    bio: "Builds Arbetto Intelligence — demand forecasting, shift optimization, and automated inventory alert models.",
-  },
-  {
-    name: "Bijo K Binoy",
-    role: "Full Stack Developer",
-    image: "/images/people/bijo.jpg",
-    bio: "Engineers end-to-end features across scheduling, live attendance tracking, and multi-tenant restaurant workflows.",
-  },
-  {
-    name: "Bashaar Abdullah",
-    role: "QA Engineer",
-    image: "/images/people/bashar.png",
-    bio: "Ensures reliability, accuracy, and zero-defect releases across every restaurant workflow and payroll calculation.",
-  },
-  {
-    name: "Don Binoy",
-    role: "Full Stack Developer",
-    image: "/images/people/don.jpg",
-    bio: "Builds fast, scalable interfaces and backend services powering the Arbetto Restaurant Operating System.",
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutPage() {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const { lang } = useLanguage();
+  const sv = lang === "sv";
+
+  const teamMembers = [
+    {
+      name: "Liju PS",
+      role: sv ? "Grundare" : "Founder",
+      image: "/images/people/liju.jpg",
+      bio: sv
+        ? "Grundare av Arbetto, leder visionen om att samla schemaläggning, digital närvaro och svensk lönehantering i en intelligent plattform."
+        : "Founder of Arbetto, leading the vision to unify restaurant scheduling, live attendance, and Swedish payroll into one intelligent platform.",
+    },
+    {
+      name: "Philip Vaduva",
+      role: sv ? "Direktör" : "Director",
+      image: "/images/people/philip.jpg",
+      bio: sv
+        ? "Leder operativ verksamhet och strategisk tillväxt i nära samarbete med krögare och restauranggrupper."
+        : "Directs operations and strategic growth, partnering with hospitality leaders and multi-location restaurant groups.",
+    },
+    {
+      name: "Sreehari PS",
+      role: sv ? "AI-ingenjör" : "AI Engineer",
+      image: "/images/people/sreehari.jpg",
+      bio: sv
+        ? "Utvecklar Arbetto Intelligence — efterfrågeprognoser, bemanningsoptimering och automatiska lagervarningar."
+        : "Builds Arbetto Intelligence — demand forecasting, shift optimization, and automated inventory alert models.",
+    },
+    {
+      name: "Bijo K Binoy",
+      role: sv ? "Fullstack-utvecklare" : "Full Stack Developer",
+      image: "/images/people/bijo.jpg",
+      bio: sv
+        ? "Bygger funktioner från grunden inom schemaläggning, närvarospårning och restaurangflöden."
+        : "Engineers end-to-end features across scheduling, live attendance tracking, and multi-tenant restaurant workflows.",
+    },
+    {
+      name: "Bashaar Abdullah",
+      role: sv ? "QA-ingenjör" : "QA Engineer",
+      image: "/images/people/bashar.png",
+      bio: sv
+        ? "Säkerställer kvalitet, driftsäkerhet och korrekta löneberäkningar i varje release."
+        : "Ensures reliability, accuracy, and zero-defect releases across every restaurant workflow and payroll calculation.",
+    },
+    {
+      name: "Don Binoy",
+      role: sv ? "Fullstack-utvecklare" : "Full Stack Developer",
+      image: "/images/people/don.jpg",
+      bio: sv
+        ? "Utvecklar snabba, skalbara gränssnitt och backend-tjänster för Arbettos operativsystem."
+        : "Builds fast, scalable interfaces and backend services powering the Arbetto Restaurant Operating System.",
+    },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5FC] text-[#0F172A]">
@@ -60,13 +75,15 @@ export default function AboutPage() {
           <div className="relative mx-auto max-w-[1220px] px-5 sm:px-8">
             <div className="max-w-3xl space-y-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-100/70 px-3.5 py-1 text-[12px] font-semibold text-[#6D28D9]">
-                About Arbetto
+                {sv ? "Om Arbetto" : "About Arbetto"}
               </div>
               <h1 className="text-[38px] sm:text-[52px] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
-                Built for the rhythm of modern restaurants.
+                {sv ? "Byggt för den moderna restaurangens rytm." : "Built for the rhythm of modern restaurants."}
               </h1>
               <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[#4B5563]">
-                Arbetto was born in Sweden with a clear mission: replace disconnected spreadsheets, punch clocks, and manual payroll reconciliations with one intelligent Restaurant Operating System.
+                {sv
+                  ? "Arbetto grundades i Sverige med ett tydligt mål: att ersätta spretiga kalkylblad, stämpelklockor och manuell löneavstämning med ett intelligent operativsystem för restauranger."
+                  : "Arbetto was born in Sweden with a clear mission: replace disconnected spreadsheets, punch clocks, and manual payroll reconciliations with one intelligent Restaurant Operating System."}
               </p>
             </div>
           </div>
@@ -88,40 +105,56 @@ export default function AboutPage() {
 
               <div className="lg:col-span-5 space-y-5">
                 <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-                  OUR STORY &amp; ARCHITECTURE
+                  {sv ? "VÅR BERÄTTELSE & ARKITEKTUR" : "OUR STORY & ARCHITECTURE"}
                 </p>
                 <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#0F172A]">
-                  Hospitality expertise meets deterministic engineering.
+                  {sv
+                    ? "Branschkunskap möter deterministisk ingenjörskonst."
+                    : "Hospitality expertise meets deterministic engineering."}
                 </h2>
                 <p className="text-[15px] leading-[1.65] text-[#4B5563]">
-                  From single-venue bistros in Lund and Trelleborg to multi-location restaurant groups in Malmö and Stockholm, teams rely on Arbetto to keep every shift, order, inventory item, and SEK payroll export in sync.
+                  {sv
+                    ? "Från fristående bistros till större restauranggrupper i Sverige använder team Arbetto för att synka arbetspass, stämplingar och lönerapporter."
+                    : "From independent bistros to multi-location restaurant groups across Sweden, teams rely on Arbetto to keep every shift, attendance punch, and SEK payroll export in sync."}
                 </p>
 
                 <div className="space-y-3 pt-2">
                   <div className="flex items-start gap-3 rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4">
                     <Globe className="h-5 w-5 text-[#7C3AED] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#0F172A]">Sweden-First Localization</p>
+                      <p className="text-xs font-bold text-[#0F172A]">
+                        {sv ? "Anpassat för Sverige" : "Sweden-First Localization"}
+                      </p>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        Built for SEK currency, Europe/Stockholm timezone, Swedish OB supplement rules, and English &amp; Swedish languages.
+                        {sv
+                          ? "Byggt för SEK, tidszon Europe/Stockholm, svenska OB-regler samt språkstöd på svenska och engelska."
+                          : "Built for SEK currency, Europe/Stockholm timezone, Swedish OB supplement rules, and English & Swedish languages."}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4">
                     <Layers className="h-5 w-5 text-[#7C3AED] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#0F172A]">Multi-Tenant Isolation</p>
+                      <p className="text-xs font-bold text-[#0F172A]">
+                        {sv ? "Secure-by-design-arkitektur" : "Multi-Tenant Isolation"}
+                      </p>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        Platform → Organization → Location → Department → Employee hierarchy with strict backend-enforced tenant isolation.
+                        {sv
+                          ? "Plattform → Organisation → Restaurang → Avdelning → Medarbetare med strikt isolerad data."
+                          : "Platform → Organization → Location → Department → Employee hierarchy with strict backend-enforced tenant isolation."}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 rounded-2xl border border-purple-100 bg-[#FAF9FF] p-4">
                     <ShieldCheck className="h-5 w-5 text-[#7C3AED] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#0F172A]">Zero-Overwrite Attendance</p>
+                      <p className="text-xs font-bold text-[#0F172A]">
+                        {sv ? "Sparade tidstämplingar" : "Zero-Overwrite Attendance"}
+                      </p>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        Raw employee clock-ins and break logs are strictly preserved alongside scheduled rosters for full auditability.
+                        {sv
+                          ? "Ursprungliga stämplingar och raster sparas alltid tillsammans med schemat för full spårbarhet."
+                          : "Raw employee clock-ins and break logs are strictly preserved alongside scheduled rosters for full auditability."}
                       </p>
                     </div>
                   </div>
@@ -138,14 +171,16 @@ export default function AboutPage() {
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
                   <Users className="h-4 w-4" />
-                  <span>MEET THE TEAM</span>
+                  <span>{sv ? "MÖT TEAMET" : "MEET THE TEAM"}</span>
                 </div>
                 <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
-                  The people behind Arbetto.
+                  {sv ? "Personerna bakom Arbetto." : "The people behind Arbetto."}
                 </h2>
               </div>
               <p className="max-w-md text-[15px] text-[#4B5563]">
-                A focused team of engineers, hospitality operators, and designers building the operating system for modern restaurants.
+                {sv
+                  ? "Ett fokuserat team av ingenjörer, restaurangspecialister och designers som bygger framtidens restaurangplattform."
+                  : "A focused team of engineers, hospitality operators, and designers building the operating system for modern restaurants."}
               </p>
             </div>
 
@@ -182,13 +217,15 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[760px] px-5 text-center sm:px-8">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#7C3AED] mb-4">
               <Sparkles className="h-3.5 w-3.5" />
-              Work With Us
+              {sv ? "Kom igång med oss" : "Work With Us"}
             </div>
             <h2 className="text-[30px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
-              Want to see Arbetto in your restaurant?
+              {sv ? "Vill du se Arbetto i din restaurang?" : "Want to see Arbetto in your restaurant?"}
             </h2>
             <p className="mx-auto mt-3 max-w-[520px] text-[15px] leading-[1.65] text-[#4B5563]">
-              Book a personalized walkthrough with our team and discover how Arbetto streamlines scheduling, attendance, and payroll.
+              {sv
+                ? "Boka en personlig genomgång med vårt team och upptäck hur Arbetto förenklar schemaläggning, stämpling och lön."
+                : "Book a personalized walkthrough with our team and discover how Arbetto streamlines scheduling, attendance, and payroll."}
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <button
@@ -196,14 +233,14 @@ export default function AboutPage() {
                 onClick={() => setIsDemoOpen(true)}
                 className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] px-7 text-[14px] font-semibold text-white shadow-[0_10px_28px_rgba(109,40,217,0.3)] transition-all hover:brightness-105 cursor-pointer"
               >
-                Book a Demo
+                {sv ? "Boka demo" : "Book a Demo"}
                 <ArrowUpRight className="h-4 w-4" />
               </button>
               <Link
                 href="/"
                 className="inline-flex h-12 items-center justify-center rounded-xl border border-purple-200 bg-white px-7 text-[14px] font-semibold text-[#111827] hover:bg-purple-50/50 transition-all"
               >
-                Back to Home
+                {sv ? "Tillbaka till startsidan" : "Back to Home"}
               </Link>
             </div>
           </div>
@@ -216,4 +253,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
