@@ -325,32 +325,17 @@ export function PersonalkollenStyleSection() {
         </div>
 
         {/* Part 2 & 3: Dedicated Payroll & Export + Built-In Compliance */}
-        <div className="rounded-3xl border border-purple-200/80 bg-gradient-to-b from-[#FAF9FF] to-white p-6 sm:p-10 shadow-[0_14px_40px_rgba(109,40,217,0.06)] space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-purple-100 pb-6">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-                <Wallet className="h-3.5 w-3.5" />
-                <span>{sv ? "LÖNEHANTERING & REGELEFTERLEVNAD" : "PAYROLL & COMPLIANCE"}</span>
-              </div>
-              <h2 className="text-[24px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
-                {sv
-                  ? "Från godkända tidrapporter till enhetlig lönerapport."
-                  : "From approved timesheets to unified payroll reporting."}
-              </h2>
+        <div className="rounded-3xl border border-purple-200/80 bg-gradient-to-b from-[#FAF9FF] to-white p-7 sm:p-11 shadow-[0_14px_40px_rgba(109,40,217,0.06)] space-y-10">
+          <div className="max-w-2xl border-b border-purple-100 pb-6 space-y-2">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
+              <Wallet className="h-3.5 w-3.5" />
+              <span>{sv ? "LÖNEHANTERING & REGELEFTERLEVNAD" : "PAYROLL & COMPLIANCE"}</span>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {(sv
-                ? ["Fortnox", "Visma", "Visita / HRF", "OB-tillägg", "CSV & Excel", "Digitala lönebesked"]
-                : ["Fortnox", "Visma", "Visita / HRF", "OB Supplements", "CSV & Excel", "Digital Payslips"]
-              ).map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-purple-100/80 px-3 py-1 text-[11.5px] font-bold text-[#6D28D9]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#0F172A]">
+              {sv
+                ? "Från godkända tidrapporter till enhetlig lönerapport."
+                : "From approved timesheets to unified payroll reporting."}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
