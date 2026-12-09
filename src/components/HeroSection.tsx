@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Lock } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ExternalLink, Lock } from "lucide-react";
 import { BookDemoModal } from "./BookDemoModal";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -119,7 +120,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-5xl mx-auto pt-2 sm:pt-4"
+          className="relative mx-auto pt-2 sm:pt-4"
         >
           <div className="absolute -bottom-8 sm:-bottom-10 left-1/2 -translate-x-1/2 w-[85%] h-[70px] sm:h-[90px] bg-[#6D28D9]/25 blur-[50px] sm:blur-[70px] rounded-full pointer-events-none" />
 
@@ -168,12 +169,24 @@ export function HeroSection() {
               </div>
 
               <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[24px]">
-                <img
+                <Image
                   src="/images/shedule.jpg"
                   alt="Arbetto Weekly Department Scheduling Grid"
+                  width={3840}
+                  height={1809}
+                  unoptimized
                   className="w-full h-auto block"
                 />
               </div>
+              <a
+                href="/images/shedule.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+              >
+                {sv ? "Öppna originalbilden (ny flik)" : "Open full-resolution image (new tab)"}
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </motion.div>
