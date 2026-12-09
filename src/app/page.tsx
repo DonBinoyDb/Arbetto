@@ -2,8 +2,8 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { OperationsSection } from "@/components/OperationsSection";
 import { IntelligenceSection } from "@/components/IntelligenceSection";
-import { WorkforceShowcaseSection } from "@/components/WorkforceShowcaseSection";
-import { PersonalkollenStyleSection } from "@/components/PersonalkollenStyleSection";
+import { ProductOverviewVideoSection, WorkforceShowcaseSection } from "@/components/WorkforceShowcaseSection";
+import { PayrollReportingSection, PersonalkollenStyleSection } from "@/components/PersonalkollenStyleSection";
 import { MultiLocationSection } from "@/components/MultiLocationSection";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
@@ -16,8 +16,10 @@ export default function Home() {
         <HeroSection />
         <OperationsSection />
         <IntelligenceSection />
-        <WorkforceShowcaseSection />
         <PersonalkollenStyleSection />
+        <WorkforceShowcaseSection />
+        <PayrollReportingSection />
+        <ProductOverviewVideoSection />
         <MultiLocationSection />
         <CtaSection />
       </main>

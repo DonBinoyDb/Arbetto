@@ -323,7 +323,7 @@ export default function PlatformDetailsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="rounded-3xl bg-white border border-[#DDD6FE] overflow-hidden shadow-sm">
                 <img
-                  src="/images/shedule.jpg"
+                  src="/images/schedule.png"
                   alt="Weekly Department Scheduling Grid"
                   className="w-full h-auto object-contain border-b border-purple-100"
                 />

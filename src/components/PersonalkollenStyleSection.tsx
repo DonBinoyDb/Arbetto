@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -37,7 +38,7 @@ export function PersonalkollenStyleSection() {
             "Automatisk varning vid brott mot dygns- och veckovila",
             "Personalen byter eller tar lediga pass direkt i appen",
           ],
-          image: "/images/shedule.jpg",
+          image: "/images/schedule.png",
           imageAlt: "Arbetto Schemaläggning",
         },
         {
@@ -109,7 +110,7 @@ export function PersonalkollenStyleSection() {
             "Automatic alerts for daily & weekly rest rules (dygns- & veckovila)",
             "Staff view shifts, submit availability, swap or claim open shifts in the mobile app",
           ],
-          image: "/images/shedule.jpg",
+          image: "/images/schedule.png",
           imageAlt: "Arbetto Weekly Scheduling",
         },
         {
@@ -167,6 +168,125 @@ export function PersonalkollenStyleSection() {
         },
       ];
 
+  const current = platformModules.find((m) => m.id === activeTab) ?? platformModules[0];
+
+  return (
+    <section className="py-20 lg:py-24 bg-white border-t border-purple-100/80">
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        {/* Part 1: Schedule, Time & Payroll in One Platform */}
+        <div>
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
+              {sv ? "ARBETSFLÖDE A–Ö" : "END-TO-END HOSPITALITY WORKFLOW"}
+            </p>
+            <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-[1.12]">
+              {sv
+                ? "Schemaläggning, tid och lön i en plattform."
+                : "Schedule, time & payroll in the same platform."}
+            </h2>
+            <p className="text-[15px] text-[#4B5563] leading-relaxed">
+              {sv
+                ? "Hela flödet hänger ihop – utan dubbelarbete eller dubbelregistrering."
+                : "Every step flows seamlessly from roster to payroll — with zero duplicate entry."}
+            </p>
+          </div>
+
+          {/* Interactive Module Tabs */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+            {platformModules.map((mod) => {
+              const Icon = mod.icon;
+              const isActive = mod.id === activeTab;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => setActiveTab(mod.id)}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] text-white shadow-[0_8px_22px_rgba(109,40,217,0.28)]"
+                      : "border border-purple-200/80 bg-[#FAF9FF] text-[#374151] hover:border-purple-300 hover:text-[#6D28D9]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{mod.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Module Panel with Highlighted Keywords & Software Screenshot */}
+          <div className="rounded-3xl border border-purple-100 bg-[#FAF9FF] p-6 sm:p-10 shadow-[0_18px_50px_rgba(109,40,217,0.06)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="space-y-4 lg:col-span-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
+                  {current.eyebrow}
+                </p>
+                <h3 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#0F172A] leading-[1.15]">
+                  {current.title}
+                </h3>
+                <p className="text-[15px] leading-[1.65] text-[#4B5563]">
+                  {current.description}
+                </p>
+
+                {/* Highlighted Keywords */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {current.keywords.map((kw) => (
+                    <span
+                      key={kw}
+                      className="rounded-full border border-purple-200 bg-white px-3 py-1 text-[11.5px] font-bold text-[#6D28D9] shadow-2xs"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+
+                <ul className="space-y-2 pt-2">
+                  {current.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5 text-[13.5px] text-[#374151]">
+                      <CheckCircle2 className="h-4 w-4 text-[#7C3AED] shrink-0 mt-0.5" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-2">
+                  <Link
+                    href="/platform-details"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] hover:underline"
+                  >
+                    <span>
+                      {sv
+                        ? "Se detaljerade löne- och budgetberäkningar"
+                        : "View detailed payroll & budget calculations"}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="min-w-0 lg:col-span-7">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-purple-200/80 bg-white shadow-[0_20px_45px_rgba(109,40,217,0.14)] lg:aspect-[3/2]">
+                  <Image
+                    src={current.image}
+                    alt={current.imageAlt}
+                    fill
+                    unoptimized
+                    className="object-cover object-left-top"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PayrollReportingSection() {
+  const { lang } = useLanguage();
+  const sv = lang === "sv";
+
   const payrollHighlights = sv
     ? [
         {
@@ -215,116 +335,9 @@ export function PersonalkollenStyleSection() {
         },
       ];
 
-  const current = platformModules.find((m) => m.id === activeTab) ?? platformModules[0];
-
   return (
     <section className="py-20 lg:py-24 bg-white border-t border-purple-100/80">
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 space-y-12">
-        {/* Part 1: Schedule, Time & Payroll in One Platform */}
-        <div>
-          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-            <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-              {sv ? "ARBETSFLÖDE A–Ö" : "END-TO-END HOSPITALITY WORKFLOW"}
-            </p>
-            <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-[1.12]">
-              {sv
-                ? "Schemaläggning, tid och lön i en plattform."
-                : "Schedule, time & payroll in the same platform."}
-            </h2>
-            <p className="text-[15px] text-[#4B5563] leading-relaxed">
-              {sv
-                ? "Hela flödet hänger ihop – utan dubbelarbete eller dubbelregistrering."
-                : "Every step flows seamlessly from roster to payroll — with zero duplicate entry."}
-            </p>
-          </div>
-
-          {/* Interactive Module Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
-            {platformModules.map((mod) => {
-              const Icon = mod.icon;
-              const isActive = mod.id === activeTab;
-              return (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => setActiveTab(mod.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#8B3DFF] to-[#6D28D9] text-white shadow-[0_8px_22px_rgba(109,40,217,0.28)]"
-                      : "border border-purple-200/80 bg-[#FAF9FF] text-[#374151] hover:border-purple-300 hover:text-[#6D28D9]"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{mod.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Module Panel with Highlighted Keywords & Software Screenshot */}
-          <div className="rounded-3xl border border-purple-100 bg-[#FAF9FF] p-6 sm:p-10 shadow-[0_18px_50px_rgba(109,40,217,0.06)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-6 space-y-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
-                  {current.eyebrow}
-                </p>
-                <h3 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#0F172A] leading-[1.15]">
-                  {current.title}
-                </h3>
-                <p className="text-[15px] leading-[1.65] text-[#4B5563]">
-                  {current.description}
-                </p>
-
-                {/* Highlighted Keywords */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {current.keywords.map((kw) => (
-                    <span
-                      key={kw}
-                      className="rounded-full border border-purple-200 bg-white px-3 py-1 text-[11.5px] font-bold text-[#6D28D9] shadow-2xs"
-                    >
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-
-                <ul className="space-y-2 pt-2">
-                  {current.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2.5 text-[13.5px] text-[#374151]">
-                      <CheckCircle2 className="h-4 w-4 text-[#7C3AED] shrink-0 mt-0.5" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pt-2">
-                  <Link
-                    href="/platform-details"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] hover:underline"
-                  >
-                    <span>
-                      {sv
-                        ? "Se detaljerade löne- och budgetberäkningar"
-                        : "View detailed payroll & budget calculations"}
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl border border-purple-200/80 bg-white shadow-[0_20px_45px_rgba(109,40,217,0.14)]">
-                  <img
-                    src={current.image}
-                    alt={current.imageAlt}
-                    className="w-full h-auto block object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Part 2 & 3: Dedicated Payroll & Export + Built-In Compliance */}
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
         <div className="rounded-3xl border border-purple-200/80 bg-gradient-to-b from-[#FAF9FF] to-white p-7 sm:p-11 shadow-[0_14px_40px_rgba(109,40,217,0.06)] space-y-10">
           <div className="max-w-2xl border-b border-purple-100 pb-6 space-y-2">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight, ExternalLink, Lock } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { BookDemoModal } from "./BookDemoModal";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -58,7 +58,7 @@ export function HeroSection() {
             <>
               AI-driven, molnbaserad plattform{" "}
               <br className="hidden sm:inline" />
-              <span className="inline-block font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pr-3">
+              <span className="inline-block font-serif italic font-normal leading-[1.15] text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pb-[0.16em] pr-3">
                 för smartare personalhantering inom restaurangbranschen.
               </span>
             </>
@@ -66,7 +66,7 @@ export function HeroSection() {
             <>
               AI-powered Cloud-based SaaS workforce management{" "}
               <br className="hidden sm:inline" />
-              <span className="inline-block font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pr-3">
+              <span className="inline-block font-serif italic font-normal leading-[1.15] text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pb-[0.16em] pr-3">
                 for restaurants.
               </span>
             </>
@@ -130,7 +130,7 @@ export function HeroSection() {
               style={{
                 transform: "rotate(-3deg)",
               }}
-              className="hidden md:block absolute -left-10 lg:-left-16 top-6 lg:top-8 w-[70%] rounded-[28px] bg-[#0c0d10] p-3 pb-0 border border-slate-700/80 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/10 opacity-90 z-0"
+              className="hidden md:block absolute -left-10 lg:-left-16 top-6 lg:top-8 w-[70%] rounded-[28px] bg-[#0c0d10] p-3 border border-slate-700/80 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/10 opacity-90 z-0"
             >
               <div className="h-6 bg-[#16181d] rounded-t-[18px] flex items-center justify-between px-3 border-b border-black/40">
                 <div className="flex items-center gap-1.5">
@@ -144,13 +144,13 @@ export function HeroSection() {
                 <img
                   src="/images/rest.jpeg"
                   alt="Arbetto Live Restaurant Operations Dashboard"
-                  className="w-full h-[320px] lg:h-[400px] object-cover object-top"
+                  className="block w-full h-[352px] lg:h-[432px] object-cover object-top"
                 />
               </div>
             </div>
 
             {/* MAIN FOREGROUND SCREEN: Crisp 1:1 Customer Weekly Scheduling Grid */}
-            <div className="relative z-10 w-full md:w-[88%] lg:w-[92%] rounded-2xl sm:rounded-[32px] bg-[#0c0d10] p-1.5 sm:p-3 pb-0 border border-slate-700/90 shadow-[0_25px_70px_-15px_rgba(15,23,42,0.4),0_20px_50px_-15px_rgba(109,40,217,0.28)] ring-1 ring-white/20">
+            <div className="relative z-10 w-full md:w-[88%] lg:w-[92%] rounded-2xl sm:rounded-[32px] bg-[#0c0d10] p-1.5 sm:p-3 border border-slate-700/90 shadow-[0_25px_70px_-15px_rgba(15,23,42,0.4),0_20px_50px_-15px_rgba(109,40,217,0.28)] ring-1 ring-white/20">
               <div className="relative h-6 sm:h-8 bg-[#16181d] rounded-t-[14px] sm:rounded-t-[24px] flex items-center justify-between px-2.5 sm:px-4 border-b border-black/50">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f56] inline-block" />
@@ -164,13 +164,13 @@ export function HeroSection() {
 
                 <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] sm:text-[10px] font-mono text-slate-300">
                   <Lock className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-[#A78BFA]" />
-                  <span className="truncate max-w-[125px] sm:max-w-none">app.arbetto.se/schedule</span>
+                  <span className="whitespace-nowrap">arbetto.se/schemalaggning</span>
                 </div>
               </div>
 
               <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[24px]">
                 <Image
-                  src="/images/shedule.jpg"
+                  src="/images/schedule.png"
                   alt="Arbetto Weekly Department Scheduling Grid"
                   width={3840}
                   height={1809}
@@ -178,15 +178,6 @@ export function HeroSection() {
                   className="w-full h-auto block"
                 />
               </div>
-              <a
-                href="/images/shedule.jpg"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-              >
-                {sv ? "Öppna originalbilden (ny flik)" : "Open full-resolution image (new tab)"}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
             </div>
           </div>
         </motion.div>
