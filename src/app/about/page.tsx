@@ -19,7 +19,7 @@ export default function AboutPage() {
       role: sv ? "Grundare" : "Founder",
       image: "/images/people/liju.jpg",
       bio: sv
-        ? "Grundare av Arbetto, leder visionen om att samla schemaläggning, digital närvaro och svensk lönehantering i en intelligent plattform."
+        ? "Grundare av Arbetto med ansvar för visionen att förena schemaläggning, digital personaltidshantering och svensk lönehantering i en intelligent plattform."
         : "Founder of Arbetto, leading the vision to unify restaurant scheduling, live attendance, and Swedish payroll into one intelligent platform.",
     },
     {

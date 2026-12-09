@@ -29,7 +29,7 @@ export function BookDemoModal({
   const resolvedDescription =
     productDescription ??
     (sv
-      ? "Se hur Arbetto automatiserar avdelningsscheman, digital närvaro, tidrapporter och enhetliga lönerapporter för din restaurang."
+      ? "Se hur Arbetto automatiserar scheman, digital närvaro, tidrapporter och lönerapporter för din restaurang."
       : "See how Arbetto automates department scheduling, digital attendance, timesheets, and unified payroll reporting for your restaurant.");
   const resolvedOrgLabel = organizationLabel ?? (sv ? "Restaurang / Koncernnamn" : "Restaurant / Group Name");
   const resolvedOrgPlaceholder =
@@ -139,7 +139,7 @@ export function BookDemoModal({
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  {sv ? "E-postadress (arbete)" : "Work Email"}
+                  {sv ? "E-postadress" : "Work Email"}
                 </label>
                 <input
                   type="email"

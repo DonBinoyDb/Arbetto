@@ -114,13 +114,12 @@ export function HeroSection() {
           </a>
         </motion.div>
 
-        {/* 6. 3D ROTATED CUSTOMER-CENTRIC DUAL SCREEN SHOWCASE */}
+        {/* 6. DUAL SCREEN SHOWCASE */}
         <motion.div
-          initial={{ opacity: 0, y: 45, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.0, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="relative max-w-5xl mx-auto pt-2 sm:pt-4"
-          style={{ perspective: "1300px" }}
         >
           <div className="absolute -bottom-8 sm:-bottom-10 left-1/2 -translate-x-1/2 w-[85%] h-[70px] sm:h-[90px] bg-[#6D28D9]/25 blur-[50px] sm:blur-[70px] rounded-full pointer-events-none" />
 
@@ -128,10 +127,9 @@ export function HeroSection() {
             {/* BACK SCREEN: Live Restaurant Operations Dashboard */}
             <div
               style={{
-                transform: "rotateX(14deg) rotateY(-14deg) rotateZ(-3deg) translateZ(-40px)",
-                transformStyle: "preserve-3d",
+                transform: "rotate(-3deg)",
               }}
-              className="hidden md:block absolute -left-12 lg:-left-20 top-4 lg:top-8 w-[72%] rounded-[28px] bg-[#0c0d10] p-3 pb-0 border border-slate-700/80 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/10 opacity-90 transition-transform duration-700 hover:scale-[1.01] hover:opacity-100 z-0"
+              className="hidden md:block absolute -left-10 lg:-left-16 top-6 lg:top-8 w-[70%] rounded-[28px] bg-[#0c0d10] p-3 pb-0 border border-slate-700/80 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/10 opacity-90 z-0"
             >
               <div className="h-6 bg-[#16181d] rounded-t-[18px] flex items-center justify-between px-3 border-b border-black/40">
                 <div className="flex items-center gap-1.5">
@@ -147,13 +145,12 @@ export function HeroSection() {
                   alt="Arbetto Live Restaurant Operations Dashboard"
                   className="w-full h-[320px] lg:h-[400px] object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.06] pointer-events-none" />
               </div>
             </div>
 
-            {/* MAIN FOREGROUND 3D SCREEN: Customer Weekly Scheduling Grid */}
-            <div className="relative z-10 w-full md:w-[88%] lg:w-[92%] rounded-2xl sm:rounded-[36px] bg-[#0c0d10] p-1.5 sm:p-3.5 pb-0 border border-slate-700/90 shadow-[0_20px_50px_-10px_rgba(15,23,42,0.45),0_15px_30px_-10px_rgba(109,40,217,0.30)] md:shadow-[0_45px_120px_-15px_rgba(15,23,42,0.45),0_25px_60px_-15px_rgba(109,40,217,0.30)] ring-1 ring-white/20 transition-transform duration-700 hover:scale-[1.01] [transform:rotateX(4deg)_rotateY(-2deg)_rotateZ(0.4deg)] md:[transform:rotateX(12deg)_rotateY(-5deg)_rotateZ(0.8deg)] [transform-style:preserve-3d]">
-              <div className="relative h-6 sm:h-8 bg-[#16181d] rounded-t-[14px] sm:rounded-t-[28px] flex items-center justify-between px-2.5 sm:px-4 border-b border-black/50">
+            {/* MAIN FOREGROUND SCREEN: Crisp 1:1 Customer Weekly Scheduling Grid */}
+            <div className="relative z-10 w-full md:w-[88%] lg:w-[92%] rounded-2xl sm:rounded-[32px] bg-[#0c0d10] p-1.5 sm:p-3 pb-0 border border-slate-700/90 shadow-[0_25px_70px_-15px_rgba(15,23,42,0.4),0_20px_50px_-15px_rgba(109,40,217,0.28)] ring-1 ring-white/20">
+              <div className="relative h-6 sm:h-8 bg-[#16181d] rounded-t-[14px] sm:rounded-t-[24px] flex items-center justify-between px-2.5 sm:px-4 border-b border-black/50">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f56] inline-block" />
                   <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ffbd2e] inline-block" />
@@ -170,13 +167,12 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[28px]">
+              <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[24px]">
                 <img
                   src="/images/shedule.jpg"
                   alt="Arbetto Weekly Department Scheduling Grid"
-                  className="w-full h-auto block contrast-[1.04] saturate-[1.08] transition-transform duration-700"
+                  className="w-full h-auto block"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.06] pointer-events-none" />
               </div>
             </div>
           </div>

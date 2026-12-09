@@ -121,7 +121,7 @@ export function IntelligenceSection() {
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-purple-200 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-purple-300" />
-              ARBETTO COPILOT
+              ARBETTO ASSISTANT
             </div>
 
             <h2 className="text-[32px] leading-[1.15] font-extrabold tracking-[-0.025em] text-white sm:text-[40px]">
@@ -168,7 +168,7 @@ export function IntelligenceSection() {
                   </div>
                   <div>
                     <p className="text-xs font-bold text-white">
-                      {sv ? "Arbetto Copilot (AI-assistent)" : "Arbetto Copilot (AI Assistant)"}
+                      {sv ? "Arbetto Assistant (AI-assistent)" : "Arbetto Assistant"}
                     </p>
                     <p className="text-[10.5px] text-purple-200/75">
                       {sv ? "Välj funktion för att se exempel" : "Select a capability to preview"}
@@ -233,7 +233,7 @@ export function IntelligenceSection() {
                   </div>
                   <div className="rounded-2xl rounded-tl-sm border border-purple-400/35 bg-purple-950/60 px-4 py-3.5 text-[13.5px] leading-relaxed text-purple-50">
                     <p className="text-[10px] font-mono uppercase tracking-wider text-purple-300 mb-1">
-                      Arbetto Copilot
+                      Arbetto Assistant
                     </p>
                     {sv ? activeExample.answerSv : activeExample.answerEn}
                   </div>
