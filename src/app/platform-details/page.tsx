@@ -65,7 +65,7 @@ export default function PlatformDetailsPage() {
           ]
         : [
             "Organization hierarchy setup (locations, departments, roles)",
-            "Employment contracts, salary rules, and Swedish OB rates",
+            "Employment contracts, pay rules, and Swedish unsocial-hours pay rates",
             "Deterministic payroll export configuration (Fortnox, Visma, CSV & Excel)",
           ],
     },
@@ -261,7 +261,7 @@ export default function PlatformDetailsPage() {
                 <p className="text-[15px] text-[#4B5563] leading-relaxed">
                   {sv
                     ? "Medan du lägger schemat beräknar Arbetto lönekostnad, OB-tillägg och semesterersättning mot din budgeterade omsättning."
-                    : "As managers build rosters, Arbetto calculates projected wage cost, OB supplements, and holiday accruals directly against your sales budget."}
+                    : "As you build the schedule, Arbetto compares projected wage costs, unsocial-hours pay, and vacation pay with your sales budget."}
                 </p>
               </div>
               <div className="lg:col-span-5">
@@ -376,7 +376,7 @@ export default function PlatformDetailsPage() {
                       <span>
                         {sv
                           ? "Automatisk OB-beräkning och direkt export till Fortnox, Visma, CSV & Excel."
-                          : "Deterministic OB supplement calculations and Fortnox/Visma CSV & Excel exports."}
+                          : "Automatic calculation of unsocial-hours pay and direct export to Fortnox or Visma, or as CSV or Excel files."}
                       </span>
                     </li>
                   </ul>

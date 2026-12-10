@@ -95,7 +95,7 @@ export default function PrivacyPolicyPage() {
                 <section className="space-y-2">
                   <h2 className="text-lg font-bold text-[#0F172A]">4. Purpose &amp; Retention</h2>
                   <p>
-                    We process personal data solely to deliver scheduling, time tracking, Skatteverket-compliant ledger logs, collective agreement calculations, and payroll exports, as well as to respond to demo inquiries. Data is retained only for as long as required by your organization or applicable Swedish accounting and labor legislation.
+                    We process personal data solely to deliver scheduling, time tracking, staff ledgers that meet Swedish Tax Agency requirements, collective agreement calculations, and payroll exports, as well as to respond to demo inquiries. Data is retained only for as long as required by your organization or applicable Swedish accounting and labor legislation.
                   </p>
                 </section>
                 <section className="space-y-2">

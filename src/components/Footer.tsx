@@ -33,8 +33,8 @@ export function Footer() {
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>
                 {lang === "sv"
-                  ? "Sverige (SEK) · Stockholm · Skatteverket-redo"
-                  : "Sweden (SEK) · Europe/Stockholm · Skatteverket Ready"}
+                  ? "Sverige (SEK) · Stockholm"
+                  : "Sweden (SEK) · Europe/Stockholm"}
               </span>
             </div>
 

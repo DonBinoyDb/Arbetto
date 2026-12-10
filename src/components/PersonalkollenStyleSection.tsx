@@ -118,10 +118,10 @@ export function PersonalkollenStyleSection() {
           label: "Time Clock & Ledger",
           icon: Clock,
           eyebrow: "DIGITAL STÄMPELKLOCKA",
-          title: "Skatteverket-ready digital staff ledger.",
+          title: "Digital staff ledger that meets Swedish Tax Agency requirements.",
           description:
             "Clock in via mobile, tablet, or terminal. Deviations are flagged automatically against planned shifts.",
-          keywords: ["Skatteverket Ready", "Raw Logs", "Deviation Flags", "1-Tap Leave"],
+          keywords: ["Tax Agency Ready", "Saved Clock Records", "Discrepancy Alerts", "Sick Leave & Child Care Leave"],
           bullets: [
             "Approved digital personalliggare ready for inspections",
             "Flags late arrivals, unscheduled overtime & missed clock-outs",
@@ -137,11 +137,11 @@ export function PersonalkollenStyleSection() {
           eyebrow: "SWEDISH PAYROLL & KOLLEKTIVAVTAL",
           title: "From approved timesheets to payroll in clicks.",
           description:
-            "Zero re-entry or spreadsheets. Arbetto auto-calculates OB supplements, holiday pay, and overtime.",
-          keywords: ["Visita / HRF", "Auto OB & Overtime", "Fortnox & Visma", "Digital Payslips"],
+            "Arbetto automatically calculates unsocial-hours pay, major public holiday premiums, and overtime under Swedish collective agreements.",
+          keywords: ["Visita / HRF", "Unsocial-Hours Pay & Overtime", "Fortnox & Visma", "Digital Payslips"],
           bullets: [
             "Built-in support for Visita / HRF and Visita / Unionen",
-            "Automatic OB supplements, storhelgstillägg & overtime",
+            "Automatic calculation of unsocial-hours pay, major public holiday premiums, and vacation pay",
             "Review and approve monthly payroll in clicks with zero spreadsheets",
             "Digital payslips delivered directly to employees + Fortnox & Visma integration",
           ],
@@ -313,11 +313,11 @@ export function PayrollReportingSection() {
       ]
     : [
         {
-          category: "AGREEMENTS & OB ENGINE",
+          category: "COLLECTIVE AGREEMENTS & UNSOCIAL-HOURS PAY",
           title: "Visita / HRF & Unionen",
           description:
-            "Automatic calculation of evening/night OB supplements, holiday pay, and overtime under Swedish collective agreements.",
-          badges: ["OB Supplements", "Holiday Pay", "Visita / HRF"],
+            "Automatic calculation of unsocial-hours pay, major public holiday premiums, overtime, and vacation pay under Swedish collective agreements.",
+          badges: ["Unsocial-Hours Pay", "Public Holiday Premiums", "Visita / HRF"],
         },
         {
           category: "TIME RECONCILIATION",
@@ -330,7 +330,7 @@ export function PayrollReportingSection() {
           category: "ACCOUNTING & PAYROLL EXPORT",
           title: "Fortnox & Visma Ready",
           description:
-            "Export unified payroll reports with reconciled hours, OB, and absences directly to Fortnox, Visma, CSV, or Excel.",
+            "Export unified payroll reports with reconciled hours, unsocial-hours pay, and absences directly to Fortnox or Visma, or as CSV or Excel files.",
           badges: ["Fortnox", "Visma", "CSV & Excel"],
         },
       ];
@@ -346,8 +346,8 @@ export function PayrollReportingSection() {
             </div>
             <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#0F172A]">
               {sv
-                ? "Från godkända tidrapporter till enhetlig lönerapport."
-                : "From approved timesheets to unified payroll reporting."}
+                ? "Från godkända tidrapporter till samstämmig lönerapport."
+                : "From approved timesheets to a consistent payroll report."}
             </h2>
           </div>
 
@@ -384,7 +384,7 @@ export function PayrollReportingSection() {
               <div className="flex items-center gap-2">
                 <FileCheck2 className="h-4 w-4 text-[#7C3AED]" />
                 <h4 className="text-[13.5px] font-bold text-[#0F172A]">
-                  {sv ? "Skatteverket Personalliggare" : "Skatteverket Ledger"}
+                  {sv ? "Skatteverket Personalliggare" : "Swedish Tax Agency Staff Ledger"}
                 </h4>
               </div>
               <p className="text-[12px] text-[#4B5563] leading-snug">
@@ -404,7 +404,7 @@ export function PayrollReportingSection() {
               <p className="text-[12px] text-[#4B5563] leading-snug">
                 {sv
                   ? "Automatisk OB, semesterersättning & övertid."
-                  : "Automatic OB supplements, holiday pay & overtime."}
+                  : "Automatic calculation of unsocial-hours pay, vacation pay, and overtime."}
               </p>
             </div>
 

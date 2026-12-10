@@ -128,7 +128,7 @@ export default function AboutPage() {
                       <p className="text-xs text-slate-600 mt-0.5">
                         {sv
                           ? "Byggt för SEK, tidszon Europe/Stockholm, svenska OB-regler samt språkstöd på svenska och engelska."
-                          : "Built for SEK currency, Europe/Stockholm timezone, Swedish OB supplement rules, and English & Swedish languages."}
+                          : "Built for Swedish kronor (SEK), the Europe/Stockholm time zone, and Swedish unsocial-hours pay rules, with support for Swedish and English."}
                       </p>
                     </div>
                   </div>

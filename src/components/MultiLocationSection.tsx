@@ -36,8 +36,8 @@ export function MultiLocationSection() {
             </h2>
             <p className="max-w-[460px] text-[15px] leading-[1.65] text-[#4B5563]">
               {sv
-                ? "Få en samlad överblick över försäljning, drift och personalens prestationer på samtliga restauranger. När som helst och var du än befinner dig."
-                : "Get a unified view of sales, operations and team performance across all your locations — anytime, anywhere."}
+                ? "Få en reel överblick över hela din verksamhet utan krångel. När som helst och vart du än befinner dig."
+                : "Get a clear view of your entire business without the hassle. Anytime, wherever you are."}
             </p>
           </div>
         </div>

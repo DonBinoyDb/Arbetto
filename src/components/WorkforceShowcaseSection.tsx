@@ -19,6 +19,8 @@ import { useLanguage } from "@/context/LanguageContext";
 export function WorkforceShowcaseSection() {
   const { lang } = useLanguage();
   const sv = lang === "sv";
+  const clockInImage = sv ? "/images/CLOCK-IN-sv.png" : "/images/CLOCK-IN.png";
+  const clockInAlt = sv ? "Stämpla in för dagens pass i mobilen" : "Clock in for today's shift on mobile";
 
   return (
     <>
@@ -45,15 +47,15 @@ export function WorkforceShowcaseSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
             <div className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs">
-              <div className="relative aspect-[5/4] sm:aspect-auto sm:h-[340px] border-b border-[#EDE9FE]">
+              <div className="relative aspect-[6/5] overflow-hidden border-b border-[#EDE9FE]">
                 <Image
-                  src="/images/rest.jpeg"
+                  src="/images/rest-showcase.webp"
                   alt="Live Restaurant Operations"
                   fill
                   unoptimized
-                  className="object-cover object-top"
+                  className="object-cover object-left-top"
                 />
               </div>
               <div className="p-5">
@@ -72,9 +74,9 @@ export function WorkforceShowcaseSection() {
             </div>
 
             <div className="rounded-2xl border-2 border-[#7C3AED] bg-white overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.18)]">
-              <div className="relative aspect-[5/4] sm:aspect-auto sm:h-[340px] border-b border-[#EDE9FE]">
+              <div className="relative aspect-[6/5] overflow-hidden border-b border-[#EDE9FE]">
                 <Image
-                  src="/images/schedule.png"
+                  src="/images/schedule-showcase.webp"
                   alt="Department Scheduling Grid"
                   fill
                   unoptimized
@@ -100,14 +102,22 @@ export function WorkforceShowcaseSection() {
             </div>
 
             <div className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs">
-              <div className="relative aspect-[5/4] sm:aspect-auto sm:h-[340px] border-b border-[#EDE9FE]">
-                <Image
-                  src="/images/emp.jpeg"
-                  alt="Employee Mobile Self-Service Portal"
-                  fill
-                  unoptimized
-                  className="object-cover object-top"
-                />
+              <div className="aspect-[6/5] overflow-hidden border-b border-[#EDE9FE] bg-[#F3EFFC] pt-3">
+                <div className="relative mx-auto w-[72%] max-w-[288px] rounded-[28px] bg-slate-950 p-2 pt-4 shadow-[0_12px_24px_-8px_rgba(30,10,60,0.35)] ring-1 ring-slate-700">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-1.5 h-1 w-9 -translate-x-1/2 rounded-full bg-slate-600"
+                  />
+                  <div className="relative aspect-[780/1688] overflow-hidden rounded-[24px] bg-[#F7F7FA]">
+                    <Image
+                      src={clockInImage}
+                      alt={clockInAlt}
+                      fill
+                      unoptimized
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
               </div>
               <div className="p-5">
                 <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1">
@@ -204,11 +214,11 @@ export function WorkforceShowcaseSection() {
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed flex-1">
                   {sv
-                    ? "Personalen lämnar tillgänglighet och ansöker om semester, sjukfrånvaro eller VAB direkt i mobilen."
-                    : "Staff submit availability and leave requests (vacation, sick leave, parental leave) with instant manager approval."}
+                    ? "Personalen uppger tillgänglighet och ansöker om semester, sjukfrånvaro eller VAB direkt i mobilen."
+                    : "Staff can share their availability and request vacation, sick leave, or leave to care for a sick child directly from their phones."}
                 </p>
                 <div className="pt-4 border-t border-[#EDE9FE] flex flex-wrap gap-1.5">
-                  {(sv ? ["Semester", "Sjukfrånvaro", "VAB"] : ["Vacation", "Sick Leave", "Parental Leave"]).map((t) => (
+                  {(sv ? ["Semester", "Sjukfrånvaro", "VAB"] : ["Vacation", "Sick Leave", "Sick Child Care Leave"]).map((t) => (
                     <span
                       key={t}
                       className="px-2 py-0.5 rounded bg-[#F5F3FF] border border-[#DDD6FE] text-[9px] font-mono text-[#5B21B6] font-bold"

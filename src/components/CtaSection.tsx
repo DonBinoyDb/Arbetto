@@ -46,7 +46,7 @@ export function CtaSection() {
               className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-purple-200 bg-white px-7 text-[14px] font-semibold text-[#111827] shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/50"
             >
               <MessageSquare className="h-4 w-4 text-[#6D28D9]" strokeWidth={2} />
-              {sv ? "Om oss & Teamet" : "About & Team"}
+              {sv ? "Om oss & teamet" : "About Us & Our Team"}
             </Link>
           </div>
         </div>
