@@ -170,10 +170,10 @@ export function HeroSection() {
 
               <div className="relative bg-slate-950 overflow-hidden rounded-b-[14px] sm:rounded-b-[24px]">
                 <Image
-                  src="/images/schedule.png"
+                  src="/images/schedule2.webp"
                   alt="Arbetto Weekly Department Scheduling Grid"
-                  width={3840}
-                  height={1809}
+                  width={3711}
+                  height={2224}
                   unoptimized
                   className="w-full h-auto block"
                 />
