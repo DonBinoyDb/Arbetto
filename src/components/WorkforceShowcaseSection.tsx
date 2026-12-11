@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Clock,
   ShieldCheck,
@@ -17,6 +17,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 
 export function WorkforceShowcaseSection() {
+  const reduceMotion = useReducedMotion();
   const { lang } = useLanguage();
   const sv = lang === "sv";
   const clockInImage = sv ? "/images/CLOCK-IN-sv.png" : "/images/CLOCK-IN.png";
@@ -25,9 +26,9 @@ export function WorkforceShowcaseSection() {
   return (
     <>
       {/* 1. Purpose-Built for Hospitality Realities & Mobile Portal (Points 38–53) */}
-      <section className="py-18 lg:py-22 bg-white border-t border-purple-100/70">
+      <section className="py-12 lg:py-16 overflow-x-clip bg-white border-t border-purple-100/70">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end mb-12">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end mb-8">
             <div className="lg:col-span-6 space-y-2.5">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
                 {sv ? "PERSONALHANTERING FÖR RESTAURANGBRANSCHEN" : "HOSPITALITY WORKFORCE"}
@@ -47,16 +48,25 @@ export function WorkforceShowcaseSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-            <div className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs">
-              <div className="relative aspect-[6/5] overflow-hidden border-b border-[#EDE9FE]">
-                <Image
-                  src="/images/rest-showcase.webp"
-                  alt="Live Restaurant Operations"
-                  fill
-                  unoptimized
-                  className="object-cover object-left-top"
-                />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <motion.div
+              className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs"
+              initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+            >
+              <div className="relative border-b border-[#EDE9FE] bg-[#F3EFFC]">
+                <a href="/images/rest.jpeg" target="_blank" rel="noreferrer" className="block lg:aspect-[16/9] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-600">
+                  <Image
+                    src="/images/rest.jpeg"
+                    alt="Live Restaurant Operations"
+                    width={1389}
+                    height={1132}
+                    unoptimized
+                    className="block h-auto w-full lg:h-full lg:object-cover lg:object-top"
+                  />
+                </a>
               </div>
               <div className="p-5">
                 <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1">
@@ -71,17 +81,26 @@ export function WorkforceShowcaseSection() {
                     : "Multi-department operational workspace connecting Front-of-House, Bar, and Kitchen."}
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-2xl border-2 border-[#7C3AED] bg-white overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.18)]">
-              <div className="relative aspect-[6/5] overflow-hidden border-b border-[#EDE9FE]">
-                <Image
-                  src="/images/schedule-showcase.webp"
-                  alt="Department Scheduling Grid"
-                  fill
-                  unoptimized
-                  className="object-cover object-left-top"
-                />
+            <motion.div
+              className="rounded-2xl border border-[#7C3AED] bg-white overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.18)]"
+              initial={reduceMotion ? false : { opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+            >
+              <div className="relative border-b border-[#EDE9FE] bg-[#F3EFFC]">
+                <a href="/images/schedule.png" target="_blank" rel="noreferrer" className="relative block isolate aspect-[16/9] overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-600">
+                  <Image
+                    src="/images/schedule.png"
+                    alt="Department Scheduling Grid"
+                    width={3840}
+                    height={1809}
+                    unoptimized
+                    className="pointer-events-none absolute inset-0 h-full w-full origin-top-left scale-[1.35] object-cover object-left-top"
+                  />
+                </a>
                 <span className="absolute top-2.5 right-2.5 bg-[#7C3AED] text-white text-[9px] font-bold px-2.5 py-1 rounded-full">
                   {sv ? "Kärnfunktion" : "Core Feature"}
                 </span>
@@ -99,16 +118,22 @@ export function WorkforceShowcaseSection() {
                     : "Weekly rosters across Kitchen, Bar, Service, and Cleaning — with full overnight shift support."}
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs">
-              <div className="aspect-[6/5] overflow-hidden border-b border-[#EDE9FE] bg-[#F3EFFC] pt-3">
-                <div className="relative mx-auto w-[72%] max-w-[288px] rounded-[28px] bg-slate-950 p-2 pt-4 shadow-[0_12px_24px_-8px_rgba(30,10,60,0.35)] ring-1 ring-slate-700">
+            <motion.div
+              className="rounded-2xl border border-[#EDE9FE] bg-[#FAF9FF] overflow-hidden shadow-xs sm:grid sm:grid-cols-[2fr_3fr] sm:items-center lg:col-span-2"
+              initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+            >
+              <div className="h-[26rem] overflow-hidden border-b border-[#EDE9FE] bg-[#F3EFFC] p-3 sm:h-[28rem] sm:border-b-0 sm:border-r">
+                <div className="relative mx-auto aspect-[1/2] w-[88%] max-w-[360px] rounded-[28px] bg-slate-950 p-2 pt-4 shadow-[0_12px_24px_-8px_rgba(30,10,60,0.35)] ring-1 ring-slate-700">
                   <span
                     aria-hidden="true"
                     className="absolute left-1/2 top-1.5 h-1 w-9 -translate-x-1/2 rounded-full bg-slate-600"
                   />
-                  <div className="relative aspect-[780/1688] overflow-hidden rounded-[24px] bg-[#F7F7FA]">
+                  <div className="relative h-full overflow-hidden rounded-[24px] bg-[#F7F7FA]">
                     <Image
                       src={clockInImage}
                       alt={clockInAlt}
@@ -132,7 +157,7 @@ export function WorkforceShowcaseSection() {
                     : "View schedules, clock in/out, log breaks, request leave, and set availability — from any device."}
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

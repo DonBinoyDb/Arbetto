@@ -46,7 +46,7 @@ export function PersonalkollenStyleSection() {
           label: "Stämpelklocka",
           icon: Clock,
           eyebrow: "DIGITAL STÄMPELKLOCKA",
-          title: "Personalliggare redo för Skatteverket.",
+          title: "Personalliggare utan krångel.",
           description:
             "Stämpla in och ut via mobil, surfplatta eller terminal. Avvikelser fångas upp automatiskt för snabb attest.",
           keywords: ["Skatteverket-redo", "Sparade tidstämplingar", "Avvikelsekoll", "VAB & Sjuk"],
@@ -73,7 +73,7 @@ export function PersonalkollenStyleSection() {
             "Granska och godkänn månadens löneunderlag med några få klick utan manuella kalkylblad",
             "Digitala lönespecifikationer levereras direkt till personalen med integration till Fortnox & Visma",
           ],
-          image: "/images/admin.jpeg",
+          image: "/images/payroll.jpg",
           imageAlt: "Arbetto Löneunderlag",
         },
         {
@@ -118,7 +118,7 @@ export function PersonalkollenStyleSection() {
           label: "Time Clock & Ledger",
           icon: Clock,
           eyebrow: "DIGITAL STÄMPELKLOCKA",
-          title: "Digital staff ledger that meets Swedish Tax Agency requirements.",
+          title: "Hassle-free staff register.",
           description:
             "Clock in via mobile, tablet, or terminal. Deviations are flagged automatically against planned shifts.",
           keywords: ["Tax Agency Ready", "Saved Clock Records", "Discrepancy Alerts", "Sick Leave & Child Care Leave"],
@@ -145,7 +145,7 @@ export function PersonalkollenStyleSection() {
             "Review and approve monthly payroll in clicks with zero spreadsheets",
             "Digital payslips delivered directly to employees + Fortnox & Visma integration",
           ],
-          image: "/images/admin.jpeg",
+          image: "/images/payroll.jpg",
           imageAlt: "Arbetto Payroll Export",
         },
         {
@@ -265,13 +265,13 @@ export function PersonalkollenStyleSection() {
               </div>
 
               <div className="min-w-0 lg:col-span-7">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-purple-200/80 bg-white shadow-[0_20px_45px_rgba(109,40,217,0.14)] lg:aspect-[3/2]">
+                <div className={`relative overflow-hidden rounded-2xl border border-purple-200/80 bg-white shadow-[0_20px_45px_rgba(109,40,217,0.14)] ${current.id === "payroll" ? "aspect-[1219/1290]" : "aspect-[4/3] lg:aspect-[3/2]"}`}>
                   <Image
                     src={current.image}
                     alt={current.imageAlt}
                     fill
                     unoptimized
-                    className="object-cover object-left-top"
+                    className={current.id === "payroll" ? "object-contain" : "object-cover object-left-top"}
                   />
                 </div>
               </div>

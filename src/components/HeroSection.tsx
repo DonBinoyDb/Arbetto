@@ -58,7 +58,7 @@ export function HeroSection() {
             <>
               AI-driven, molnbaserad plattform{" "}
               <br className="hidden sm:inline" />
-              <span className="inline-block font-serif italic font-normal leading-[1.15] text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pb-[0.16em] pr-3">
+              <span className="inline-block font-serif italic font-normal leading-[1.15] text-[#6D28D9] pb-[0.16em] pl-[0.16em] pr-3">
                 för smartare personalhantering inom restaurangbranschen.
               </span>
             </>
@@ -66,7 +66,7 @@ export function HeroSection() {
             <>
               AI-powered Cloud-based SaaS workforce management{" "}
               <br className="hidden sm:inline" />
-              <span className="inline-block font-serif italic font-normal leading-[1.15] text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pb-[0.16em] pr-3">
+              <span className="inline-block font-serif italic font-normal leading-[1.15] text-[#6D28D9] pb-[0.16em] pl-[0.16em] pr-3">
                 for restaurants.
               </span>
             </>
