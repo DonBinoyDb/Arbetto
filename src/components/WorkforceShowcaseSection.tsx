@@ -181,7 +181,59 @@ export function WorkforceShowcaseSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
+            {/* Availability & Leave Management */}
+            <div className="rounded-2xl bg-white border-2 border-[#7C3AED] overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.22)] flex flex-col lg:col-span-2">
+              <div className="p-4 pb-0">
+                <div className="relative overflow-hidden rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]">
+                  <a
+                    href="/images/attendance.jpg"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={sv ? "Visa bilden i full storlek" : "Open attendance screenshot at full size"}
+                    className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-600"
+                  >
+                    <Image
+                      src="/images/attendance.jpg"
+                      alt="Availability & Leave Management"
+                      width={1756}
+                      height={895}
+                      unoptimized
+                      className="block h-auto w-full"
+                    />
+                  </a>
+                </div>
+              </div>
+              <div className="p-6 flex flex-col gap-3 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] flex items-center justify-center text-[#7C3AED]">
+                    <UserCheck className="w-4 h-4" />
+                  </div>
+                  <span className="bg-[#7C3AED] text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                    {sv ? "Mest använd" : "Most Used"}
+                  </span>
+                </div>
+                <h3 className="font-bold text-slate-900 text-base">
+                  {sv ? "Tillgänglighet & frånvaro" : "Availability & Leave Management"}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed flex-1">
+                  {sv
+                    ? "Personalen uppger tillgänglighet och ansöker om semester, sjukfrånvaro eller VAB direkt i mobilen."
+                    : "Staff can share their availability and request vacation, sick leave, or leave to care for a sick child directly from their phones."}
+                </p>
+                <div className="pt-4 border-t border-[#EDE9FE] flex flex-wrap gap-1.5">
+                  {(sv ? ["Semester", "Sjukfrånvaro", "VAB"] : ["Vacation", "Sick Leave", "Sick Child Care Leave"]).map((t) => (
+                    <span
+                      key={t}
+                      className="px-2 py-0.5 rounded bg-[#F5F3FF] border border-[#DDD6FE] text-[9px] font-mono text-[#5B21B6] font-bold"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {/* Digital Time & Attendance */}
             <div className="rounded-2xl bg-white border border-[#EDE9FE] overflow-hidden shadow-[0_6px_20px_-4px_rgba(109,40,217,0.08)] flex flex-col">
               <div className="p-4 pb-0">
@@ -210,47 +262,6 @@ export function WorkforceShowcaseSection() {
                 <div className="pt-4 border-t border-[#F5F3FF] text-xs font-bold text-[#5B21B6] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
                   <span>{sv ? "Sparade tidstämplingar" : "No Overwrites · Raw Preservation"}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Availability & Leave Management */}
-            <div className="rounded-2xl bg-white border-2 border-[#7C3AED] overflow-hidden shadow-[0_10px_28px_-6px_rgba(109,40,217,0.22)] flex flex-col">
-              <div className="p-4 pb-0">
-                <div className="relative aspect-[5/4] sm:aspect-auto sm:h-[340px] overflow-hidden rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]">
-                  <Image
-                    src="/images/rest.jpeg"
-                    alt="Availability & Leave Management"
-                    fill
-                    unoptimized
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute top-2 right-2 bg-[#7C3AED] text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                    {sv ? "Mest använd" : "Most Used"}
-                  </div>
-                </div>
-              </div>
-              <div className="p-6 flex flex-col gap-3 flex-1">
-                <div className="w-9 h-9 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] flex items-center justify-center text-[#7C3AED]">
-                  <UserCheck className="w-4 h-4" />
-                </div>
-                <h3 className="font-bold text-slate-900 text-base">
-                  {sv ? "Tillgänglighet & frånvaro" : "Availability & Leave Management"}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed flex-1">
-                  {sv
-                    ? "Personalen uppger tillgänglighet och ansöker om semester, sjukfrånvaro eller VAB direkt i mobilen."
-                    : "Staff can share their availability and request vacation, sick leave, or leave to care for a sick child directly from their phones."}
-                </p>
-                <div className="pt-4 border-t border-[#EDE9FE] flex flex-wrap gap-1.5">
-                  {(sv ? ["Semester", "Sjukfrånvaro", "VAB"] : ["Vacation", "Sick Leave", "Sick Child Care Leave"]).map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-0.5 rounded bg-[#F5F3FF] border border-[#DDD6FE] text-[9px] font-mono text-[#5B21B6] font-bold"
-                    >
-                      {t}
-                    </span>
-                  ))}
                 </div>
               </div>
             </div>
