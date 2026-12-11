@@ -469,7 +469,7 @@ export function ProductOverviewVideoSection() {
                 controls
                 playsInline
                 preload="metadata"
-                poster="/images/video-thumbnail.jpg"
+                poster={sv ? "/images/video-thumbnail-sw.jpg" : "/images/video-thumbnail.jpg"}
                 className="w-full h-auto aspect-video object-cover block"
               >
                 {sv ? (
